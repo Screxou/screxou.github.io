@@ -1,0 +1,534 @@
+{
+  "_how_to_edit": "This file is updated automatically every hour from the #stock Discord channel (sync_stock.py). Edits to three_char, four_letter and clean are overwritten by the next sync. minecon and other_capes are only overwritten if the channel has a Minecon or cape embed. Lines starting with _ are ignored.",
+  "_example": {
+    "name": "Abc",
+    "price": "$250",
+    "status": "available",
+    "cape": "Minecon 2013",
+    "note": "Full access, original email"
+  },
+  "three_char": [
+    {
+      "name": "ngj",
+      "price": "$400",
+      "status": "available",
+      "note": "Letters only"
+    },
+    {
+      "name": "1y5",
+      "price": "$280",
+      "status": "available"
+    },
+    {
+      "name": "6jc",
+      "price": "$280",
+      "status": "available"
+    },
+    {
+      "name": "9jv",
+      "price": "$280",
+      "status": "available"
+    },
+    {
+      "name": "e9y",
+      "price": "$280",
+      "status": "available"
+    },
+    {
+      "name": "g5k",
+      "price": "$280",
+      "status": "available"
+    },
+    {
+      "name": "ik5",
+      "price": "$280",
+      "status": "available"
+    },
+    {
+      "name": "3Vd",
+      "price": "$350",
+      "status": "available"
+    },
+    {
+      "name": "y36",
+      "price": "$350",
+      "status": "available"
+    }
+  ],
+  "four_letter": [
+    {
+      "name": "Coeo",
+      "price": "$25",
+      "status": "available"
+    },
+    {
+      "name": "Ekef",
+      "price": "$25",
+      "status": "available"
+    },
+    {
+      "name": "Fyom",
+      "price": "$25",
+      "status": "available"
+    },
+    {
+      "name": "jzor",
+      "price": "$25",
+      "status": "available"
+    },
+    {
+      "name": "jzuy",
+      "price": "$25",
+      "status": "available"
+    },
+    {
+      "name": "sfiu",
+      "price": "$25",
+      "status": "available"
+    },
+    {
+      "name": "Ukau",
+      "price": "$25",
+      "status": "available"
+    },
+    {
+      "name": "ukoj",
+      "price": "$25",
+      "status": "available"
+    },
+    {
+      "name": "Ulaz",
+      "price": "$25",
+      "status": "available"
+    },
+    {
+      "name": "Ulsu",
+      "price": "$25",
+      "status": "available"
+    },
+    {
+      "name": "Uyok",
+      "price": "$25",
+      "status": "available"
+    },
+    {
+      "name": "asaj",
+      "price": "$30",
+      "status": "available"
+    },
+    {
+      "name": "ivef",
+      "price": "$30",
+      "status": "available"
+    },
+    {
+      "name": "jeiz",
+      "price": "$30",
+      "status": "available"
+    },
+    {
+      "name": "Lrai",
+      "price": "$30",
+      "status": "available"
+    },
+    {
+      "name": "ubim",
+      "price": "$30",
+      "status": "available"
+    },
+    {
+      "name": "Uiva",
+      "price": "$30",
+      "status": "available"
+    },
+    {
+      "name": "Ukeh",
+      "price": "$30",
+      "status": "available"
+    },
+    {
+      "name": "Unep",
+      "price": "$30",
+      "status": "available"
+    },
+    {
+      "name": "4950",
+      "price": "$40",
+      "status": "available"
+    },
+    {
+      "name": "AJey",
+      "price": "$40",
+      "status": "available"
+    },
+    {
+      "name": "Elax",
+      "price": "$40",
+      "status": "available"
+    },
+    {
+      "name": "euby",
+      "price": "$40",
+      "status": "available"
+    },
+    {
+      "name": "Gyos",
+      "price": "$40",
+      "status": "available"
+    },
+    {
+      "name": "ikep",
+      "price": "$40",
+      "status": "available"
+    },
+    {
+      "name": "niln",
+      "price": "$40",
+      "status": "available"
+    },
+    {
+      "name": "Okuk",
+      "price": "$40",
+      "status": "available"
+    },
+    {
+      "name": "Oruy",
+      "price": "$40",
+      "status": "available"
+    },
+    {
+      "name": "otaf",
+      "price": "$40",
+      "status": "available"
+    },
+    {
+      "name": "Rled",
+      "price": "$40",
+      "status": "available"
+    },
+    {
+      "name": "Rlok",
+      "price": "$40",
+      "status": "available"
+    },
+    {
+      "name": "Szua",
+      "price": "$40",
+      "status": "available"
+    },
+    {
+      "name": "Tzui",
+      "price": "$40",
+      "status": "available"
+    },
+    {
+      "name": "ujoo",
+      "price": "$40",
+      "status": "available"
+    },
+    {
+      "name": "ulax",
+      "price": "$40",
+      "status": "available"
+    },
+    {
+      "name": "Vlik",
+      "price": "$40",
+      "status": "available"
+    },
+    {
+      "name": "woib",
+      "price": "$40",
+      "status": "available"
+    },
+    {
+      "name": "Wrua",
+      "price": "$40",
+      "status": "available"
+    },
+    {
+      "name": "Wruo",
+      "price": "$40",
+      "status": "available"
+    },
+    {
+      "name": "Yuim",
+      "price": "$40",
+      "status": "available"
+    },
+    {
+      "name": "Aljo",
+      "price": "$50",
+      "status": "available"
+    },
+    {
+      "name": "Cuuf",
+      "price": "$50",
+      "status": "available"
+    },
+    {
+      "name": "Lujy",
+      "price": "$50",
+      "status": "available"
+    },
+    {
+      "name": "Nruk",
+      "price": "$50",
+      "status": "available"
+    },
+    {
+      "name": "Peje",
+      "price": "$50",
+      "status": "available"
+    },
+    {
+      "name": "Rlaf",
+      "price": "$50",
+      "status": "available"
+    },
+    {
+      "name": "Swuo",
+      "price": "$50",
+      "status": "available"
+    },
+    {
+      "name": "Symz",
+      "price": "$50",
+      "status": "available"
+    },
+    {
+      "name": "thue",
+      "price": "$50",
+      "status": "available"
+    },
+    {
+      "name": "tuif",
+      "price": "$50",
+      "status": "available"
+    },
+    {
+      "name": "vlow",
+      "price": "$50",
+      "status": "available"
+    },
+    {
+      "name": "Vofe",
+      "price": "$50",
+      "status": "available"
+    },
+    {
+      "name": "Whik",
+      "price": "$50",
+      "status": "available"
+    },
+    {
+      "name": "Xici",
+      "price": "$50",
+      "status": "available"
+    },
+    {
+      "name": "Yehy",
+      "price": "$50",
+      "status": "available"
+    },
+    {
+      "name": "Yojy",
+      "price": "$50",
+      "status": "available"
+    },
+    {
+      "name": "afim",
+      "price": "$60",
+      "status": "available"
+    },
+    {
+      "name": "Ajel",
+      "price": "$60",
+      "status": "available"
+    },
+    {
+      "name": "Aswa",
+      "price": "$60",
+      "status": "available"
+    },
+    {
+      "name": "Lilb",
+      "price": "$60",
+      "status": "available"
+    },
+    {
+      "name": "Ylad",
+      "price": "$60",
+      "status": "available"
+    },
+    {
+      "name": "Jlut",
+      "price": "$70",
+      "status": "available"
+    },
+    {
+      "name": "Rikt",
+      "price": "$70",
+      "status": "available"
+    },
+    {
+      "name": "Arga",
+      "price": "$80",
+      "status": "available"
+    },
+    {
+      "name": "Dlag",
+      "price": "$80",
+      "status": "available"
+    },
+    {
+      "name": "Jolc",
+      "price": "$80",
+      "status": "available"
+    },
+    {
+      "name": "Oila",
+      "price": "$80",
+      "status": "available"
+    },
+    {
+      "name": "Zroy",
+      "price": "$80",
+      "status": "available"
+    },
+    {
+      "name": "Quyu",
+      "price": "$90",
+      "status": "available"
+    },
+    {
+      "name": "Wirm",
+      "price": "$90",
+      "status": "available"
+    },
+    {
+      "name": "Gruz",
+      "price": "$100",
+      "status": "available"
+    },
+    {
+      "name": "nrag",
+      "price": "$100",
+      "status": "available"
+    },
+    {
+      "name": "Zran",
+      "price": "$100",
+      "status": "available"
+    },
+    {
+      "name": "Jlin",
+      "price": "$120",
+      "status": "available"
+    },
+    {
+      "name": "Jzon",
+      "price": "$120",
+      "status": "available"
+    },
+    {
+      "name": "Fiwi",
+      "price": "$150",
+      "status": "available"
+    },
+    {
+      "name": "ciki",
+      "price": "$250",
+      "status": "available"
+    },
+    {
+      "name": "Cisi",
+      "price": "$250",
+      "status": "available"
+    },
+    {
+      "name": "Dabu",
+      "price": "$250",
+      "status": "available"
+    },
+    {
+      "name": "Ditu",
+      "price": "$250",
+      "status": "available"
+    },
+    {
+      "name": "kuty",
+      "price": "$250",
+      "status": "available"
+    },
+    {
+      "name": "plof",
+      "price": "$250",
+      "status": "available"
+    },
+    {
+      "name": "Pric",
+      "price": "$250",
+      "status": "available"
+    },
+    {
+      "name": "sefu",
+      "price": "$250",
+      "status": "available"
+    },
+    {
+      "name": "tosk",
+      "price": "$250",
+      "status": "available"
+    },
+    {
+      "name": "wube",
+      "price": "$250",
+      "status": "available"
+    },
+    {
+      "name": "Reak",
+      "price": "$300",
+      "status": "available"
+    },
+    {
+      "name": "juki",
+      "price": "$350",
+      "status": "available"
+    },
+    {
+      "name": "Siry",
+      "price": "$400",
+      "status": "available"
+    }
+  ],
+  "clean": [
+    {
+      "name": "Colmp",
+      "price": "$25",
+      "status": "available"
+    },
+    {
+      "name": "trods",
+      "price": "$25",
+      "status": "available"
+    },
+    {
+      "name": "Raket",
+      "price": "$50",
+      "status": "available"
+    },
+    {
+      "name": "Clumsier",
+      "price": "$70",
+      "status": "available"
+    },
+    {
+      "name": "Sneakiest",
+      "price": "$80",
+      "status": "available"
+    }
+  ],
+  "minecon": [],
+  "other_capes": []
+}

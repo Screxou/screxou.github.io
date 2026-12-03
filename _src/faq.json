@@ -1,0 +1,150 @@
+{
+  "home": [
+    [
+      "What is a clean Minecraft username?",
+      "A clean name is a real word or a tidy short name with no numbers, underscores or extra letters. Traders often call them OG or semi-OG names. They were claimed in Minecraft's early years and almost never become free again. <a href=\"/guides/what-is-an-og-minecraft-username/\">Read the full guide</a>."
+    ],
+    [
+      "Do I get the whole account or just the name?",
+      "You get the Minecraft (Microsoft) account the name is on, with full access. After the handover you change the email and password so only you control it."
+    ],
+    [
+      "How do fresh accounts work?",
+      "Fresh accounts are unused Java Edition accounts with no username set. Order one by opening a ticket in <a href=\"{{discord}}\" rel=\"noopener\">our Discord</a>, then pick your own name the first time you log in."
+    ],
+    [
+      "How do I pay?",
+      "We accept {{payments}}. Open a ticket in our Discord server to get the final price and pay. Middlemen are accepted, with the middleman fee paid by the buyer."
+    ],
+    [
+      "Can I ask for a name that isn't listed?",
+      "Yes. Tell us the name or the style you want (a word, 3 letters, a cape) in the Discord and we'll tell you what we can find and what it would cost."
+    ],
+    [
+      "Are you connected to Mojang or Microsoft?",
+      "No. Iguana Alts is an independent seller and is not affiliated with Mojang Studios or Microsoft."
+    ]
+  ],
+  "four": [
+    [
+      "How many 4 letter Minecraft usernames are there?",
+      "456,976 letter-only combinations (26 to the power of 4), or about 1.87 million if numbers and underscores count. Far more than 3 letter names, which is why they cost less."
+    ],
+    [
+      "What makes one 4 letter name worth more than another?",
+      "Real words (like 'Wolf' or 'Fire') are worth the most, then pronounceable names, then random letters. Names with numbers or underscores are cheaper still."
+    ],
+    [
+      "Can I request a specific 4 letter name?",
+      "Yes, ask in our Discord. If it's taken we can tell you whether its owner might sell."
+    ]
+  ],
+  "minecon": [
+    [
+      "Can you still get a Minecon cape?",
+      "Not from Mojang. Minecon capes were only given to people who held tickets to the in-person MINECON events between 2011 and 2016. The only way to get one now is to own an account that already has it."
+    ],
+    [
+      "Does the cape come with the account?",
+      "Yes. The cape is tied to the account, so when you receive the account you also own the cape and can wear it on any Java Edition server."
+    ],
+    [
+      "Which Minecon cape is the rarest?",
+      "The older capes, 2011 and 2012, usually sell for the most because those first events were the smallest. Accounts holding more than one Minecon cape are rarer still."
+    ],
+    [
+      "Can I hide the cape or switch to another one?",
+      "Yes. You can choose which of your account's capes to wear, or none, from the Minecraft Launcher."
+    ]
+  ],
+  "how": [
+    [
+      "What payment methods do you accept?",
+      "{{payments}}. Everything is paid inside your Discord ticket."
+    ],
+    [
+      "How long does the handover take?",
+      "The handover starts as soon as your payment is confirmed in the ticket. You'll be walked through each step."
+    ],
+    [
+      "What do I need to do after I receive the account?",
+      "Change the email and password, set up two-step verification on the Microsoft account, and don't share the login with anyone. That way nobody else, including us, can get back in."
+    ],
+    [
+      "Can I use a middleman?",
+      "Yes, middlemen are accepted. The middleman's fee is paid by the buyer. Tell us in your ticket before paying and agree on the middleman there."
+    ],
+    [
+      "Do you buy names too?",
+      "If you have a clean name, a 3 letter name or a Minecon or rare cape account to sell, message us on Discord."
+    ]
+  ],
+  "clean": [
+    [
+      "What makes a Minecraft username clean?",
+      "A real word or short tidy name with nothing added: no numbers, no underscores, no prefixes like 'xX' or 'The', and no misspellings. Traders also call these OG names, and names with a small addition semi-OG."
+    ],
+    [
+      "Why are clean names expensive?",
+      "Every Minecraft username is unique, and the good real-word names were claimed more than ten years ago. A name only frees up if its owner changes it, so the supply is tiny and the only practical way to get one is to buy the account it's on."
+    ],
+    [
+      "Can I change the name after I buy it?",
+      "You can, but the moment you change it the old name is released and anyone can claim it. Java Edition also only lets you change your name once every 30 days."
+    ],
+    [
+      "Is the name for Java or Bedrock?",
+      "These are Minecraft: Java Edition usernames. Bedrock uses Xbox gamertags, which are a separate system."
+    ]
+  ],
+  "three_char": [
+    [
+      "How many 3 character Minecraft usernames are there?",
+      "Minecraft names can use letters, numbers and underscores, and they aren't case sensitive. That gives 17,576 letter-only 3 letter names (26 x 26 x 26) and 50,653 3 character names if you count numbers and underscores. All of them were claimed long ago."
+    ],
+    [
+      "What is the shortest Minecraft username?",
+      "3 characters. Java Edition usernames must be between 3 and 16 characters long."
+    ],
+    [
+      "What's the difference between 3 letter and 3 character names?",
+      "A 3 letter name is letters only (like 'Abc'). A 3 character name may also contain numbers or an underscore (like 'A_9'). Letter-only names, especially ones that spell something, sell for more."
+    ],
+    [
+      "Do I get the account or just the name?",
+      "You get the account the name is on, with full access."
+    ]
+  ],
+  "capes": [
+    [
+      "Can I buy a Minecraft cape directly?",
+      "Not for Java Edition. Mojang gives capes out for events and contributions instead of selling them, so the only way to get a rare cape is to own an account that already has it."
+    ],
+    [
+      "Does the cape come with the account?",
+      "Yes. Capes are tied to the account, so when you receive the account you own the cape too."
+    ],
+    [
+      "Can I check a cape before buying?",
+      "Yes. Look the username up on a public Minecraft profile site, which shows every cape on the account."
+    ],
+    [
+      "Can I switch which cape I wear?",
+      "Yes. If an account has several capes, you choose which one to wear, or none, in the Minecraft Launcher."
+    ]
+  ],
+  "fresh": [
+    [
+      "What is a fresh Minecraft account?",
+      "An unused Minecraft: Java Edition account that has never joined a server and has no username set yet."
+    ],
+    [
+      "Can I choose my own username?",
+      "Yes. You pick any available name the first time you log in."
+    ],
+    [
+      "How do I buy one?",
+      "Join <a href=\"{{discord}}\" rel=\"noopener\">our Discord server</a> and open a ticket. You can pay with {{payments}}, and you receive the account in the ticket."
+    ]
+  ]
+}

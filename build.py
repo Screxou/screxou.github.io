@@ -1,0 +1,395 @@
+"""Build the Iguana Alts site.
+
+Edit _src/stock.json (names for sale), _src/faq.json or the page files in _src/pages,
+then run:   python build.py
+It writes plain HTML pages, sitemap.xml and robots.txt into this folder, ready for GitHub Pages.
+"""
+
+import datetime
+import html
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+SRC = ROOT / "_src"
+
+CONFIG = json.loads((SRC / "config.json").read_text(encoding="utf-8"))
+STOCK = json.loads((SRC / "stock.json").read_text(encoding="utf-8"))
+FAQS = json.loads((SRC / "faq.json").read_text(encoding="utf-8"))
+TODAY = datetime.date.today()
+
+# One entry per page. "path" is the URL path ("" = homepage). "nav" puts it in the top menu.
+PAGES = [
+    {
+        "path": "",
+        "src": "home.html",
+        "title": "Buy Minecraft Usernames, Minecon Capes & Fresh Accounts | Iguana Alts",
+        "desc": "Buy 3 character, 3 letter, 4 letter and clean (OG) Minecraft usernames, Minecon and rare cape accounts, and fresh Minecraft accounts. 1,300+ accounts sold.",
+    },
+    {
+        "path": "fresh-minecraft-accounts/",
+        "src": "fresh.html",
+        "nav": "Fresh Accounts",
+        "crumb": "Fresh Minecraft Accounts",
+        "title": "Fresh Minecraft Accounts for Sale | Unused Java Accounts | Iguana Alts",
+        "desc": "Buy fresh Minecraft Java Edition accounts: never played, no username set and fresh stats on every server. Pick your own name. Order through our Discord.",
+    },
+    {
+        "path": "3-character-minecraft-usernames/",
+        "src": "three-char.html",
+        "nav": "3 Char / 3 Letter",
+        "crumb": "3 Character & 3 Letter Minecraft Usernames",
+        "title": "3 Character & 3 Letter Minecraft Usernames for Sale | Iguana Alts",
+        "desc": "Buy 3 character and 3 letter Minecraft usernames, the shortest names Minecraft allows. Letter-only names and names with numbers or underscores, with full access.",
+    },
+    {
+        "path": "4-letter-minecraft-usernames/",
+        "src": "four.html",
+        "nav": "4 Letter",
+        "crumb": "4 Letter Minecraft Usernames",
+        "title": "4 Letter Minecraft Usernames for Sale (4 Character Names) | Iguana Alts",
+        "desc": "Buy 4 letter and 4 character Minecraft usernames: short names at lower prices than 3 letter names, including real words. See current stock and buy on Discord.",
+    },
+    {
+        "path": "clean-minecraft-usernames/",
+        "src": "clean.html",
+        "nav": "Clean Names",
+        "crumb": "Clean Minecraft Usernames",
+        "title": "Clean Minecraft Usernames for Sale | OG & Semi-OG Names | Iguana Alts",
+        "desc": "Clean Minecraft usernames for sale: real words and OG-style names with no numbers or underscores. See current stock and prices, and buy through our Discord.",
+    },
+    {
+        "path": "minecon-capes/",
+        "src": "minecon.html",
+        "nav": "Minecon Capes",
+        "crumb": "Minecon Capes for Sale",
+        "title": "Minecon Capes for Sale | Minecon 2011 to 2016 Cape Accounts | Iguana Alts",
+        "desc": "Minecraft accounts with Minecon capes for sale: 2011, 2012, 2013, 2015 and 2016. Which capes exist, how rare they are, and the cape accounts we have in stock.",
+    },
+    {
+        "path": "minecraft-capes/",
+        "src": "capes.html",
+        "nav": "Other Capes",
+        "crumb": "Other Minecraft Capes",
+        "title": "Rare Minecraft Capes for Sale | Cape Accounts | Iguana Alts",
+        "desc": "Minecraft accounts with rare and limited capes beyond Minecon. See which cape accounts are in stock and buy through our Discord.",
+    },
+    {
+        "path": "how-it-works/",
+        "src": "how.html",
+        "crumb": "How Buying Works",
+        "title": "How Buying a Minecraft Username Works | Iguana Alts",
+        "desc": "How to buy a Minecraft username or Minecon cape account from Iguana Alts, step by step: payment by PayPal, crypto or Binance USDT gift cards, middlemen, the handover and securing the account.",
+    },
+    {
+        "path": "guides/what-is-an-og-minecraft-username/",
+        "src": "guide-og.html",
+        "crumb": "What Is an OG Minecraft Username?",
+        "parent": ("Guides", "guides/"),
+        "title": "What Is an OG Minecraft Username? OG vs Semi-OG Explained",
+        "desc": "What counts as an OG Minecraft username, how OG and semi-OG names differ, why 3 letter names are rare, and what makes one name worth more than another.",
+    },
+    {
+        "path": "guides/minecon-capes-list/",
+        "src": "guide-capes.html",
+        "crumb": "Every Minecon Cape",
+        "parent": ("Guides", "guides/"),
+        "title": "Every Minecon Cape (2011 to 2016) and How Rare Each One Is",
+        "desc": "A list of every Minecon cape from 2011 to 2016: where each event was held, what the cape shows, how it was given out and why none can be earned today.",
+    },
+    {
+        "path": "guides/",
+        "src": "guides.html",
+        "nav": "Guides",
+        "crumb": "Guides",
+        "title": "Minecraft Username & Cape Guides | Iguana Alts",
+        "desc": "Guides on OG Minecraft usernames, 3 letter names and Minecon capes: what they are, why they are rare and how to buy one safely.",
+    },
+]
+
+STOCK_LABELS = {
+    "three_char": "3 character names",
+    "four_letter": "4 letter names",
+    "clean": "clean names",
+    "minecon": "Minecon cape accounts",
+    "other_capes": "cape accounts",
+}
+
+
+def esc(value):
+    return html.escape(str(value), quote=True)
+
+
+def url(path):
+    return CONFIG["site_url"].rstrip("/") + "/" + path
+
+
+def render_stock(key):
+    items = [i for i in STOCK.get(key, []) if isinstance(i, dict) and i.get("name")]
+    available = [i for i in items if i.get("status", "available") != "sold"]
+    sold = [i for i in items if i.get("status") == "sold"]
+    show_cape = key in ("minecon", "other_capes")
+    label = STOCK_LABELS[key]
+
+    out = ['<div class="stock">']
+    if available:
+        out.append(f'<p class="stock-meta">{len(available)} available &middot; updated {TODAY.strftime("%d %B %Y")}</p>')
+    else:
+        out.append(
+            '<div class="stock-empty">'
+            "<p><strong>Nothing listed right now.</strong> Check the Discord for new stock.</p>"
+            f'<a class="btn" href="{esc(CONFIG["discord_invite"])}" rel="noopener">See stock on Discord</a>'
+            "</div>"
+        )
+
+    rows = available + sold
+    if rows:
+        show_note = any(i.get("note") for i in rows)
+        head = "<th>Name</th>" + ("<th>Cape</th>" if show_cape else "") + ("<th>Notes</th>" if show_note else "") + "<th>Price</th><th></th>"
+        out.append(f'<div class="table-wrap"><table><thead><tr>{head}</tr></thead><tbody>')
+        for item in rows:
+            is_sold = item.get("status") == "sold"
+            cells = f'<td class="name">{esc(item["name"])}</td>'
+            if show_cape:
+                cells += f'<td>{esc(item.get("cape", ""))}</td>'
+            if show_note:
+                cells += f'<td class="muted">{esc(item.get("note", ""))}</td>'
+            cells += f'<td class="price">{esc(item.get("price", "Offer"))}</td>'
+            if is_sold:
+                cells += '<td><span class="tag sold">Sold</span></td>'
+            else:
+                cells += f'<td><a class="btn btn-sm" href="{esc(CONFIG["discord_invite"])}" rel="noopener">Buy</a></td>'
+            out.append(f'<tr class="{"is-sold" if is_sold else ""}">{cells}</tr>')
+        out.append("</tbody></table></div>")
+    out.append("</div>")
+    return "\n".join(out)
+
+
+def render_faq(key):
+    items = FAQS[key]
+    parts = ['<div class="faq">']
+    for q, a in items:
+        parts.append(f"<details><summary>{esc(q)}</summary><p>{a}</p></details>")
+    parts.append("</div>")
+    return "\n".join(parts)
+
+
+def faq_schema(keys):
+    entities = []
+    for key in keys:
+        for q, a in FAQS[key]:
+            entities.append({
+                "@type": "Question",
+                "name": q,
+                "acceptedAnswer": {"@type": "Answer", "text": html.unescape(re.sub(r"<[^>]+>", "", fill_simple(a)))},
+            })
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": entities}
+
+
+def fill_simple(text):
+    simple = {
+        "{{discord}}": esc(CONFIG["discord_invite"]),
+        "{{sold}}": esc(CONFIG["accounts_sold"]),
+        "{{handled}}": esc(CONFIG["usd_handled"]),
+        "{{owner}}": esc(CONFIG["owner"]),
+        "{{payments}}": esc(CONFIG["payment_methods"]),
+    }
+    for token, value in simple.items():
+        text = text.replace(token, value)
+    return text
+
+
+def fill_tokens(body):
+    body = re.sub(r"\{\{stock:(\w+)\}\}", lambda m: render_stock(m.group(1)), body)
+    body = re.sub(r"\{\{faq:(\w+)\}\}", lambda m: render_faq(m.group(1)), body)
+    return fill_simple(body)
+
+
+def nav_html(current):
+    links = []
+    for page in PAGES:
+        if "nav" not in page:
+            continue
+        active = page["path"] == current or (page["path"] == "guides/" and current.startswith("guides/"))
+        attr = ' aria-current="page"' if active else ""
+        links.append(f'<a href="/{page["path"]}"{attr}>{esc(page["nav"])}</a>')
+    return "\n        ".join(links)
+
+
+def breadcrumb(page):
+    if not page["path"]:
+        return "", None
+    trail = [("Home", "")]
+    if page.get("parent"):
+        trail.append(page["parent"])
+    trail.append((page["crumb"], page["path"]))
+    links = []
+    for i, (name, path) in enumerate(trail):
+        if i == len(trail) - 1:
+            links.append(f'<span aria-current="page">{esc(name)}</span>')
+        else:
+            links.append(f'<a href="/{path}">{esc(name)}</a>')
+    crumbs = '<nav class="crumbs" aria-label="Breadcrumb">' + " <span>/</span> ".join(links) + "</nav>"
+    schema = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": name, "item": url(path)}
+            for i, (name, path) in enumerate(trail)
+        ],
+    }
+    return crumbs, schema
+
+
+def footer_html():
+    cols = []
+    for page in PAGES:
+        if page["path"]:
+            cols.append(f'<a href="/{page["path"]}">{esc(page.get("crumb", page.get("nav")))}</a>')
+    return f"""
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="/"><img src="{esc(CONFIG['logo_header'])}" alt="" width="28" height="28"> {esc(CONFIG['site_name'])}</a>
+        <p class="muted">Minecraft usernames, Minecon and rare cape accounts, and fresh Minecraft accounts. {esc(CONFIG['accounts_sold'])} accounts sold and {esc(CONFIG['usd_handled'])} USD handled.</p>
+        <p class="muted">Every order goes through our Discord server. <a href="{esc(CONFIG['discord_invite'])}" rel="noopener">Join here</a>.</p>
+        <p class="muted small">Iguana Alts is not affiliated with, endorsed by or connected to Mojang Studios or Microsoft. Minecraft is a trademark of Mojang Studios.</p>
+      </div>
+      <div class="footer-links">
+        <strong>Pages</strong>
+        {''.join(cols)}
+      </div>
+      <div class="footer-links">
+        <strong>Contact</strong>
+        <a href="{esc(CONFIG['discord_invite'])}" rel="noopener">Discord server</a>
+        <a href="{esc(CONFIG['discord_profile'])}" rel="noopener">Discord: {esc(CONFIG['owner'])}</a>
+      </div>
+    </div>
+    <div class="container small muted copyright">&copy; {TODAY.year} {esc(CONFIG['site_name'])}. All rights reserved.</div>
+  </footer>"""
+
+
+def layout(page, body, schemas):
+    canonical = url(page["path"])
+    ld = "\n".join(
+        f'  <script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in schemas
+    )
+    adsense = ""
+    if CONFIG.get("adsense_client"):
+        adsense = (
+            '  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='
+            f'{esc(CONFIG["adsense_client"])}" crossorigin="anonymous"></script>\n'
+        )
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{esc(page['title'])}</title>
+  <meta name="description" content="{esc(page['desc'])}">
+  <link rel="canonical" href="{canonical}">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{esc(CONFIG['site_name'])}">
+  <meta property="og:title" content="{esc(page['title'])}">
+  <meta property="og:description" content="{esc(page['desc'])}">
+  <meta property="og:url" content="{canonical}">
+  <meta property="og:image" content="{url(CONFIG['logo_icon'].lstrip('/'))}">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#0d1310">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/favicon-48.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/site.css">
+{adsense}{ld}
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/"><img src="{esc(CONFIG['logo_header'])}" alt="" width="32" height="32"> {esc(CONFIG['site_name'])}</a>
+      <nav class="main-nav" aria-label="Main">
+        {nav_html(page['path'])}
+      </nav>
+      <a class="btn btn-sm header-cta" href="{esc(CONFIG['discord_invite'])}" rel="noopener">Join Discord</a>
+    </div>
+  </header>
+  <main>
+{body}
+  </main>
+{footer_html()}
+</body>
+</html>
+"""
+
+
+def build_page(page):
+    raw = (SRC / "pages" / page["src"]).read_text(encoding="utf-8")
+    body = fill_tokens(raw)
+    crumbs, crumb_schema = breadcrumb(page)
+    if crumbs:
+        body = body.replace("{{breadcrumb}}", crumbs)
+    else:
+        body = body.replace("{{breadcrumb}}", "")
+
+    schemas = []
+    if not page["path"]:
+        schemas.append({
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": CONFIG["site_name"],
+            "url": url(""),
+            "logo": url(CONFIG["logo_icon"].lstrip("/")),
+            "sameAs": [CONFIG["discord_invite"]],
+        })
+        schemas.append({"@context": "https://schema.org", "@type": "WebSite", "name": CONFIG["site_name"], "url": url("")})
+    if crumb_schema:
+        schemas.append(crumb_schema)
+    faq_keys = re.findall(r"\{\{faq:(\w+)\}\}", raw)
+    if faq_keys:
+        schemas.append(faq_schema(faq_keys))
+
+    out_dir = ROOT / page["path"]
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "index.html").write_text(layout(page, body, schemas), encoding="utf-8")
+    return page["path"]
+
+
+def build_404():
+    page = {"path": "404.html", "title": "Page not found | Iguana Alts", "desc": "This page does not exist.", "crumb": "Not found"}
+    body = f"""    <section class="hero hero-small"><div class="container">
+      <h1>Page not found</h1>
+      <p class="lead">That page doesn't exist. Try one of these instead:</p>
+      <p class="btn-row"><a class="btn" href="/3-character-minecraft-usernames/">3 character names</a>
+      <a class="btn btn-ghost" href="/minecon-capes/">Minecon capes</a>
+      <a class="btn btn-ghost" href="/fresh-minecraft-accounts/">Fresh accounts</a></p>
+    </div></section>"""
+    html_out = layout(page, body, []).replace('<meta name="robots" content="index, follow">', '<meta name="robots" content="noindex">')
+    (ROOT / "404.html").write_text(html_out, encoding="utf-8")
+
+
+def build_sitemap(paths):
+    entries = []
+    for path in paths:
+        priority = "1.0" if path == "" else ("0.6" if path.startswith("guides/") else "0.9")
+        entries.append(
+            f"  <url><loc>{url(path)}</loc><lastmod>{TODAY.isoformat()}</lastmod><priority>{priority}</priority></url>"
+        )
+    xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    xml += "\n".join(entries) + "\n</urlset>\n"
+    (ROOT / "sitemap.xml").write_text(xml, encoding="utf-8")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {url('sitemap.xml')}\n", encoding="utf-8")
+
+
+def main():
+    built = [build_page(p) for p in PAGES]
+    build_404()
+    build_sitemap(built)
+    print(f"Built {len(built)} pages + 404.html, sitemap.xml, robots.txt")
+
+
+if __name__ == "__main__":
+    main()

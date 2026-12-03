@@ -1,0 +1,5 @@
+# GitHub Pages: publish the built HTML as-is, but not the build tooling.
+exclude:
+  - README.md
+  - build.py
+  - sync_stock.py

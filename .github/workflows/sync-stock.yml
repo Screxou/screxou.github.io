@@ -1,0 +1,43 @@
+name: Sync stock from Discord
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # every hour
+  workflow_dispatch:        # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-stock
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: "Pull stock from #stock"
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+        run: python sync_stock.py
+
+      - name: Rebuild pages
+        run: python build.py
+
+      - name: Publish if stock changed
+        run: |
+          if git diff --quiet -- _src/stock.json; then
+            echo "Stock unchanged, nothing to publish."
+            exit 0
+          fi
+          git config user.name "stock-sync"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Update stock from Discord"
+          git push
