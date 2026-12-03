@@ -16,21 +16,38 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
+      - name: Check the bot token is set
+        id: token
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+        run: |
+          if [ -z "$DISCORD_BOT_TOKEN" ]; then
+            echo "::warning::The DISCORD_BOT_TOKEN secret isn't set yet, so the sync was skipped. See README.md."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/checkout@v4
+        if: steps.token.outputs.ok == 'true'
 
       - uses: actions/setup-python@v5
+        if: steps.token.outputs.ok == 'true'
         with:
           python-version: "3.12"
 
       - name: "Pull stock from #stock"
+        if: steps.token.outputs.ok == 'true'
         env:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
         run: python sync_stock.py
 
       - name: Rebuild pages
+        if: steps.token.outputs.ok == 'true'
         run: python build.py
 
       - name: Publish if stock changed
+        if: steps.token.outputs.ok == 'true'
         run: |
           if git diff --quiet -- _src/stock.json; then
             echo "Stock unchanged, nothing to publish."
