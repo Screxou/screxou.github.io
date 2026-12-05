@@ -81,12 +81,16 @@
   ],
   "clean": [
     [
-      "What makes a Minecraft username clean?",
-      "A real word or short tidy name with nothing added: no numbers, no underscores, no prefixes like 'xX' or 'The', and no misspellings. Traders also call these OG names, and names with a small addition semi-OG."
+      "What is an OG Minecraft username?",
+      "A real word or short tidy name with nothing added: no numbers, no underscores, no prefixes like 'xX' or 'The', and no misspellings. Traders also call these clean names. A strong name with a small addition is called semi-OG."
     ],
     [
-      "Why are clean names expensive?",
+      "Why are OG usernames expensive?",
       "Every Minecraft username is unique, and the good real-word names were claimed more than ten years ago. A name only frees up if its owner changes it, so the supply is tiny and the only practical way to get one is to buy the account it's on."
+    ],
+    [
+      "How do I buy an OG Minecraft username?",
+      "Pick a name from the stock list above and click Buy, or join our <a href=\"{{discord}}\">Discord</a> and open a ticket. You pay with {{payments}}, and get the full account with the name on it."
     ],
     [
       "Can I change the name after I buy it?",

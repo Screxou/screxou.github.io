@@ -55,9 +55,9 @@ PAGES = [
         "path": "clean-minecraft-usernames/",
         "src": "clean.html",
         "nav": "Clean Names",
-        "crumb": "Clean Minecraft Usernames",
-        "title": "Clean Minecraft Usernames for Sale | OG & Semi-OG Names | Iguana Alts",
-        "desc": "Clean Minecraft usernames for sale: real words and OG-style names with no numbers or underscores. See current stock and prices, and buy through our Discord.",
+        "crumb": "OG & Clean Minecraft Usernames",
+        "title": "OG Minecraft Usernames for Sale | Clean & Semi-OG Names | Iguana Alts",
+        "desc": "OG Minecraft usernames for sale: real-word and clean names with no numbers or underscores. See current stock and prices, and buy through our Discord.",
     },
     {
         "path": "minecon-capes/",
