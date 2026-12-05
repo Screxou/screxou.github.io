@@ -138,6 +138,11 @@ tr.is-sold td { opacity: .55; }
 .cta-band h2 { margin: 0 0 6px; }
 .cta-band p { margin: 0; color: var(--muted); }
 
+.reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 24px; }
+.review { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; display: flex; flex-direction: column; gap: 10px; }
+.review blockquote { margin: 0; flex: 1; }
+.review figcaption { font-size: .9rem; }
+
 /* Footer */
 .site-footer { border-top: 1px solid var(--line); padding: 48px 0 24px; background: var(--bg-2); }
 .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; }

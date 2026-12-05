@@ -17,6 +17,7 @@ SRC = ROOT / "_src"
 CONFIG = json.loads((SRC / "config.json").read_text(encoding="utf-8"))
 STOCK = json.loads((SRC / "stock.json").read_text(encoding="utf-8"))
 FAQS = json.loads((SRC / "faq.json").read_text(encoding="utf-8"))
+REVIEWS = json.loads((SRC / "reviews.json").read_text(encoding="utf-8"))["reviews"]
 TODAY = datetime.date.today()
 
 # One entry per page. "path" is the URL path ("" = homepage). "nav" puts it in the top menu.
@@ -175,6 +176,19 @@ def render_faq(key):
     return "\n".join(parts)
 
 
+def render_reviews(limit=None):
+    items = REVIEWS[:limit] if limit else REVIEWS
+    parts = ['<div class="reviews">']
+    for r in items:
+        parts.append(
+            f'<figure class="review">'
+            f'<blockquote>{esc(r["text"])}</blockquote>'
+            f'<figcaption><strong>{esc(r["name"])}</strong> <span class="muted">&middot; Discord vouch &middot; {esc(r["date"])}</span></figcaption></figure>'
+        )
+    parts.append("</div>")
+    return "\n".join(parts)
+
+
 def faq_schema(keys):
     entities = []
     for key in keys:
@@ -203,6 +217,7 @@ def fill_simple(text):
 def fill_tokens(body):
     body = re.sub(r"\{\{stock:(\w+)\}\}", lambda m: render_stock(m.group(1)), body)
     body = re.sub(r"\{\{faq:(\w+)\}\}", lambda m: render_faq(m.group(1)), body)
+    body = re.sub(r"\{\{reviews(?::(\d+))?\}\}", lambda m: render_reviews(int(m.group(1)) if m.group(1) else None), body)
     return fill_simple(body)
 
 
