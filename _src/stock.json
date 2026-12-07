@@ -10,48 +10,48 @@
   "three_char": [
     {
       "name": "ngj",
-      "price": "$400",
+      "price": "$350",
       "status": "available",
       "note": "Letters only"
     },
     {
       "name": "1y5",
-      "price": "$280",
-      "status": "available"
-    },
-    {
-      "name": "6jc",
-      "price": "$280",
-      "status": "available"
-    },
-    {
-      "name": "9jv",
-      "price": "$280",
-      "status": "available"
-    },
-    {
-      "name": "e9y",
-      "price": "$280",
-      "status": "available"
-    },
-    {
-      "name": "g5k",
-      "price": "$280",
-      "status": "available"
-    },
-    {
-      "name": "ik5",
-      "price": "$280",
+      "price": "$250",
       "status": "available"
     },
     {
       "name": "3Vd",
-      "price": "$350",
+      "price": "$250",
+      "status": "available"
+    },
+    {
+      "name": "6jc",
+      "price": "$250",
+      "status": "available"
+    },
+    {
+      "name": "9jv",
+      "price": "$250",
+      "status": "available"
+    },
+    {
+      "name": "e9y",
+      "price": "$250",
+      "status": "available"
+    },
+    {
+      "name": "g5k",
+      "price": "$250",
+      "status": "available"
+    },
+    {
+      "name": "ik5",
+      "price": "$250",
       "status": "available"
     },
     {
       "name": "y36",
-      "price": "$350",
+      "price": "$250",
       "status": "available"
     }
   ],
