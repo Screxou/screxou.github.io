@@ -534,6 +534,19 @@
       "status": "available"
     }
   ],
-  "minecon": [],
+  "minecon": [
+    {
+      "name": "On request",
+      "price": "$2,100",
+      "status": "available",
+      "cape": "Minecon 2013"
+    },
+    {
+      "name": "On request",
+      "price": "$2,900",
+      "status": "available",
+      "cape": "Minecon 2016"
+    }
+  ],
   "other_capes": []
 }
