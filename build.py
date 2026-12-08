@@ -26,15 +26,15 @@ PAGES = [
         "path": "",
         "src": "home.html",
         "title": "Buy Minecraft Usernames, Minecon Capes & Fresh Accounts | Iguana Alts",
-        "desc": "Buy 3 character, 3 letter, 4 letter and clean (OG) Minecraft usernames, Minecon and rare cape accounts, and fresh Minecraft accounts. 1,300+ accounts sold.",
+        "desc": "Buy OG Minecraft usernames (3 character, 3 letter, 4 letter and clean names), Minecon cape accounts and cheap fresh Minecraft accounts. 1,300+ accounts sold.",
     },
     {
         "path": "fresh-minecraft-accounts/",
         "src": "fresh.html",
         "nav": "Fresh Accounts",
         "crumb": "Fresh Minecraft Accounts",
-        "title": "Fresh Minecraft Accounts for Sale | Unused Java Accounts | Iguana Alts",
-        "desc": "Buy fresh Minecraft Java Edition accounts: never played, no username set and fresh stats on every server. Pick your own name. Order through our Discord.",
+        "title": "Fresh Minecraft Accounts for Sale | Cheap Java Accounts | Iguana Alts",
+        "desc": "Cheap fresh Minecraft Java accounts: never played, no username set, full access. A low-cost way to get Minecraft. Order through our Discord.",
     },
     {
         "path": "3-character-minecraft-usernames/",
@@ -96,7 +96,7 @@ PAGES = [
         "src": "guide-capes.html",
         "crumb": "Every Minecon Cape",
         "parent": ("Guides", "guides/"),
-        "title": "Every Minecon Cape (2011 to 2016) and How Rare Each One Is",
+        "title": "Minecon Capes List: Every MINECON Cape (2011 to 2016) and How Rare Each One Is",
         "desc": "A list of every Minecon cape from 2011 to 2016: where each event was held, what the cape shows, how it was given out and why none can be earned today.",
     },
     {
