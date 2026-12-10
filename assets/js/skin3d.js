@@ -349,6 +349,14 @@
   }
 
   function init() {
+    // Static nametags (homepage cards): redraw the text in the nametag pixel font.
+    document.querySelectorAll("[data-pixel-text]").forEach(function (node) {
+      var text = node.textContent.trim();
+      node.setAttribute("aria-label", text);
+      node.textContent = "";
+      node.appendChild(pixelText(text, +node.dataset.pixelText || 4));
+      node.classList.add("is-drawn");
+    });
     document.querySelectorAll(".mc-viewer[data-scale]").forEach(function (host) {
       new Viewer(host, {
         scale: +host.dataset.scale, scaleSmall: +host.dataset.scaleSmall || 0,

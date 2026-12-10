@@ -91,6 +91,60 @@ a.card:hover { border-color: var(--accent); color: var(--text); }
 .card h3 { margin: 0; }
 .card p { color: var(--muted); margin: 0; flex: 1; }
 .card .more { color: var(--accent); font-weight: 700; }
+/* Homepage product cards: soft, rounded, with a small picture on top */
+.product-cards { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.pcard {
+  --tint: 95, 208, 104;
+  display: flex; flex-direction: column; overflow: hidden; text-decoration: none; color: var(--text);
+  background: linear-gradient(180deg, rgba(var(--tint), .07), rgba(255, 255, 255, .015) 55%), var(--card);
+  border: 1px solid rgba(255, 255, 255, .08); border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .05);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.pcard:hover, .pcard:focus-visible {
+  color: var(--text); transform: translateY(-4px); border-color: rgba(var(--tint), .55);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, .45), 0 0 0 1px rgba(var(--tint), .25);
+}
+.pcard-art {
+  height: 132px; display: grid; place-items: center; position: relative;
+  background: radial-gradient(120% 90% at 50% 110%, rgba(var(--tint), .35), transparent 65%),
+              linear-gradient(180deg, #0b1220, #101a16);
+  border-bottom: 1px solid rgba(255, 255, 255, .06);
+}
+.pcard-art img { width: 84px; height: 84px; transition: transform .25s ease; }
+.pcard .kicker { color: rgb(var(--tint)); }
+.pcard-body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.pcard h3 { margin: 0; font-size: 1.3rem; }
+.pcard p { color: var(--muted); margin: 0; flex: 1; }
+.pcard-foot { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 14px; }
+.pill {
+  display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: .8rem; font-weight: 800;
+  color: rgb(var(--tint)); background: rgba(var(--tint), .12); border: 1px solid rgba(var(--tint), .3);
+}
+.pcard .more { color: var(--accent); font-weight: 700; font-size: .92rem; }
+.pcard .nametag {
+  font-family: var(--pixel); font-weight: 600; font-size: 1.7rem; line-height: 1; color: #fff;
+  padding: 8px 16px 10px; border-radius: 10px; background: rgba(0, 0, 0, .45);
+  text-shadow: 3px 3px 0 #3f3f3f; transition: transform .25s ease;
+}
+.pcard .nametag.is-drawn { padding: 10px 14px; line-height: 0; }
+.pcard .nametag canvas { display: block; image-rendering: pixelated; }
+.pcard .cape {
+  width: 50px; height: 80px; border-radius: 6px 6px 10px 10px; transform: perspective(200px) rotateY(-18deg);
+  background: linear-gradient(90deg, rgba(0, 0, 0, .25), transparent 30%, rgba(255, 255, 255, .12) 60%, rgba(0, 0, 0, .2)),
+              rgb(var(--tint));
+  box-shadow: 0 10px 20px rgba(0, 0, 0, .4); transition: transform .25s ease;
+}
+.pcard:hover .pcard-art img, .pcard:hover .nametag { transform: scale(1.08); }
+.pcard:hover .cape { transform: perspective(200px) rotateY(18deg); }
+.pcard-three { --tint: 110, 190, 255; }
+.pcard-four { --tint: 160, 140, 255; }
+.pcard-clean { --tint: 255, 140, 170; }
+.pcard-minecon { --tint: 242, 193, 78; }
+.pcard-other { --tint: 64, 210, 200; }
+@media (prefers-reduced-motion: reduce) { .pcard, .pcard * { transition: none !important; } .pcard:hover { transform: none; } }
+@media (max-width: 820px) { .product-cards { grid-template-columns: 1fr; } .pcard-art { height: 112px; } }
+
 .kicker { color: var(--accent); font-size: .75rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
 
 .steps { counter-reset: step; list-style: none; padding: 0; display: grid; gap: 14px; }

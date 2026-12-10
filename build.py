@@ -224,7 +224,35 @@ def fill_simple(text):
     return text
 
 
+def available_items(key):
+    return [i for i in STOCK.get(key, []) if isinstance(i, dict) and i.get("name") and i.get("status", "available") != "sold"]
+
+
+def stock_summary(key):
+    """'From $25 · 90 in stock' for a homepage card, or a nudge to ask when nothing is listed."""
+    items = available_items(key)
+    prices = []
+    for i in items:
+        digits = re.sub(r"[^\d.]", "", str(i.get("price", "")))
+        if digits:
+            prices.append((float(digits), str(i["price"]).strip()))
+    if not items:
+        return "Ask in Discord"
+    parts = ["From " + esc(min(prices)[1])] if prices else []
+    parts.append(f"{len(items)} in stock")
+    return " &middot; ".join(parts)
+
+
+def sample_name(key, fallback):
+    for i in available_items(key):
+        if USERNAME.match(str(i["name"])):
+            return esc(i["name"])
+    return esc(fallback)
+
+
 def fill_tokens(body):
+    body = re.sub(r"\{\{summary:(\w+)\}\}", lambda m: stock_summary(m.group(1)), body)
+    body = re.sub(r"\{\{sample:(\w+):(\w+)\}\}", lambda m: sample_name(m.group(1), m.group(2)), body)
     body = re.sub(r"\{\{stock:(\w+)\}\}", lambda m: render_stock(m.group(1)), body)
     body = re.sub(r"\{\{faq:(\w+)\}\}", lambda m: render_faq(m.group(1)), body)
     body = re.sub(r"\{\{reviews(?::(\d+))?\}\}", lambda m: render_reviews(int(m.group(1)) if m.group(1) else None), body)
