@@ -158,13 +158,10 @@ tr.is-sold td { opacity: .55; }
    Minecraft look: pixel font, blocky bevelled panels, grass and dirt.
    Textures in /assets/images/mc are drawn by _src/tools/make_art.py.
    ------------------------------------------------------------------ */
-h1, h2, h3, .brand, .btn, .eyebrow, .kicker, .stats strong, th, .cape .year, .steps li::before, .faq summary, .card .more {
-  font-family: var(--pixel); letter-spacing: 0;
-}
-h1, h2, h3 { font-weight: 700; }
+/* The pixel font is only used for the brand name; everything else stays in Manrope for readability. */
+.brand { font-family: var(--pixel); letter-spacing: 0; }
 h1 { text-shadow: 4px 4px 0 rgba(0, 0, 0, .55); }
 h2 { text-shadow: 3px 3px 0 rgba(0, 0, 0, .45); }
-.faq summary { font-weight: 600; font-size: 1.05rem; }
 .pixel-bg, .site-footer, .cta-band, .hero::after, .site-header::after, .cta-band::before, .site-footer::before { image-rendering: pixelated; }
 
 /* Header: grass edge along the bottom */
@@ -178,7 +175,7 @@ h2 { text-shadow: 3px 3px 0 rgba(0, 0, 0, .45); }
 
 /* Buttons: chunky block buttons */
 .btn {
-  border-radius: 0; border: 3px solid var(--edge); font-weight: 700; font-size: 1.05rem;
+  border-radius: 0; border: 3px solid var(--edge); font-weight: 800;
   box-shadow: inset -4px -4px 0 rgba(0, 0, 0, .3), inset 4px 4px 0 rgba(255, 255, 255, .35);
   transition: background .1s;
 }
@@ -186,7 +183,7 @@ h2 { text-shadow: 3px 3px 0 rgba(0, 0, 0, .45); }
 .btn:active { box-shadow: inset 4px 4px 0 rgba(0, 0, 0, .3); }
 .btn-ghost { background: #3b4046; color: var(--text); border-color: var(--edge); }
 .btn-ghost:hover { background: #4b5158; color: var(--text); }
-.btn-sm { border-radius: 0; border-width: 2px; font-size: .95rem; box-shadow: inset -3px -3px 0 rgba(0, 0, 0, .3), inset 3px 3px 0 rgba(255, 255, 255, .35); }
+.btn-sm { border-radius: 0; border-width: 2px; box-shadow: inset -3px -3px 0 rgba(0, 0, 0, .3), inset 3px 3px 0 rgba(255, 255, 255, .35); }
 
 /* Panels */
 .card, .steps li, .review, .cape, .faq details, .stock-empty, .table-wrap, .callout {
@@ -196,7 +193,6 @@ h2 { text-shadow: 3px 3px 0 rgba(0, 0, 0, .45); }
 a.card:hover { border-color: var(--accent); }
 .steps li::before { border-radius: 0; box-shadow: inset -3px -3px 0 rgba(0, 0, 0, .3), inset 3px 3px 0 rgba(255, 255, 255, .35); border: 2px solid var(--edge); }
 .tag { border-radius: 0; }
-th { font-size: .9rem; letter-spacing: .02em; }
 .stats strong { font-size: 2rem; text-shadow: 3px 3px 0 rgba(0, 0, 0, .55); }
 .cape .year { text-shadow: 2px 2px 0 rgba(0, 0, 0, .5); }
 
