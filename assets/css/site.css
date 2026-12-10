@@ -219,9 +219,11 @@ a.card:hover { border-color: var(--accent); }
 @keyframes bob { 50% { transform: translateY(-8px); } }
 @media (prefers-reduced-motion: reduce) { .hero-art img, .hero-head .mc-scene { animation: none; } }
 @media (min-width: 900px) {
-  .hero-small:not(.no-head) .container { position: relative; padding-right: 150px; }
-  .hero-small:not(.no-head) .container::after {
-    content: ""; position: absolute; right: 0; bottom: -6px; width: 112px; height: 112px;
+  /* The head grows with the header: as tall as the breadcrumb, title and intro together. */
+  .hero-small .container { position: relative; padding-right: 260px; }
+  .hero-small .container::after {
+    content: ""; position: absolute; right: 24px; top: 0; bottom: 0; margin: auto 0;
+    height: clamp(130px, 100%, 220px); aspect-ratio: 1;
     background: url(/assets/images/mc/iguana-head.png) no-repeat center / contain;
   }
 }

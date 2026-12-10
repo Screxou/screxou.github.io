@@ -195,7 +195,7 @@ def main():
     full = render([R_LEG, L_LEG, BODY, R_ARM, L_ARM, HEAD], scale=9 * ss)
     finish(full, ss, shadow=True).save(OUT / "iguana-render.png", optimize=True)
 
-    head = render([HEAD], scale=14 * ss, yaw=-32, pitch=18, pad=0.5)
+    head = render([HEAD], scale=28 * ss, yaw=-32, pitch=18, pad=0.5)
     finish(head, ss).save(OUT / "iguana-head.png", optimize=True)
 
     display = SKIN.copy()
