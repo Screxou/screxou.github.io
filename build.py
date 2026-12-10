@@ -208,6 +208,7 @@ def fill_simple(text):
         "{{handled}}": esc(CONFIG["usd_handled"]),
         "{{owner}}": esc(CONFIG["owner"]),
         "{{payments}}": esc(CONFIG["payment_methods"]),
+        "{{since}}": esc(CONFIG["selling_since"]),
     }
     for token, value in simple.items():
         text = text.replace(token, value)
@@ -267,7 +268,7 @@ def footer_html():
     <div class="container footer-grid">
       <div>
         <a class="brand" href="/"><img src="{esc(CONFIG['logo_header'])}" alt="" width="28" height="28"> {esc(CONFIG['site_name'])}</a>
-        <p class="muted">Minecraft usernames, Minecon and rare cape accounts, and fresh Minecraft accounts. {esc(CONFIG['accounts_sold'])} accounts sold and {esc(CONFIG['usd_handled'])} USD handled.</p>
+        <p class="muted">Minecraft usernames, Minecon and rare cape accounts, and fresh Minecraft accounts. Selling since {esc(CONFIG['selling_since'])}, with {esc(CONFIG['accounts_sold'])} accounts sold and {esc(CONFIG['usd_handled'])} USD handled.</p>
         <p class="muted">Every order goes through our Discord server. <a href="{esc(CONFIG['discord_invite'])}" rel="noopener">Join here</a>.</p>
         <p class="muted small">Iguana Alts is not affiliated with, endorsed by or connected to Mojang Studios or Microsoft. Minecraft is a trademark of Mojang Studios.</p>
       </div>
@@ -358,6 +359,7 @@ def build_page(page):
             "name": CONFIG["site_name"],
             "url": url(""),
             "logo": url(CONFIG["logo_icon"].lstrip("/")),
+            "foundingDate": CONFIG["selling_since"],
             "sameAs": [CONFIG["discord_invite"]],
         })
         schemas.append({"@context": "https://schema.org", "@type": "WebSite", "name": CONFIG["site_name"], "url": url("")})
