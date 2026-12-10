@@ -4,7 +4,7 @@
 
 Reads  assets/images/mc/iguana-skin.png  (a 64x64 Minecraft skin, slim arms)
 Writes assets/images/mc/
-  iguana-render.png   the full character standing on a grass block (homepage hero)
+  iguana-render.png   the full character (homepage hero, shown until the 3D viewer loads)
   iguana-head.png     just the head (page headers)
   grass-side.png      grass block side tile (ground strips, 3D viewer)
   grass-top.png       grass block top tile (3D viewer)
@@ -182,7 +182,7 @@ def finish(img, factor, shadow=False):
     canvas = Image.new("RGBA", (small.width + pad * 2, small.height + pad * 2), (0, 0, 0, 0))
     ell = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
     ImageDraw.Draw(ell).ellipse(
-        [pad + small.width * 0.1, canvas.height - pad - 34, pad + small.width * 0.9, canvas.height - pad + 10],
+        [pad + small.width * 0.05, canvas.height - pad - 22, pad + small.width * 0.95, canvas.height - pad + 8],
         fill=(0, 0, 0, 150),
     )
     canvas.alpha_composite(ell.filter(ImageFilter.GaussianBlur(14)))
@@ -192,7 +192,7 @@ def finish(img, factor, shadow=False):
 
 def main():
     ss = 3  # supersampling
-    full = render([BLOCK, R_LEG, L_LEG, BODY, R_ARM, L_ARM, HEAD], scale=9 * ss)
+    full = render([R_LEG, L_LEG, BODY, R_ARM, L_ARM, HEAD], scale=9 * ss)
     finish(full, ss, shadow=True).save(OUT / "iguana-render.png", optimize=True)
 
     head = render([HEAD], scale=14 * ss, yaw=-32, pitch=18, pad=0.5)

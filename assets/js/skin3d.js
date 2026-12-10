@@ -4,7 +4,7 @@
  * Draws a Minecraft skin as a 3D player with CSS 3D transforms: no libraries, no WebGL.
  * Drag (or use the arrow keys) to turn it 360 degrees.
  *
- *   <div class="mc-viewer" data-scale="8" data-scale-small="5" data-block="1" data-name="Screxou"></div>
+ *   <div class="mc-viewer" data-scale="8" data-scale-small="5" data-name="Screxou"></div>
  *
  * Buttons with data-preview="Name" open a dialog that shows that username as an in-game
  * nametag, and lets the visitor try it on their own skin (read in the browser only).
@@ -71,29 +71,18 @@
     return out;
   }
 
-  function blockFaces() {
-    var side = { src: IMG + "grass-side.png", tw: 16, th: 16, r: [0, 0, 16, 16] };
-    return {
-      top: { src: IMG + "grass-top.png", tw: 16, th: 16, r: [0, 0, 16, 16] },
-      bottom: { src: IMG + "dirt.png", tw: 16, th: 16, r: [0, 0, 16, 16] },
-      front: side, back: side, left: side, right: side
-    };
-  }
-
   // Place a node at model position (x right, y up, z toward the viewer), in skin pixels.
-  // Everything is shifted down 8 so the model turns around the middle of player + block.
+  // Everything is shifted down 16 so the player turns around its middle.
   function at(node, P, x, y, z) {
-    node.style.transform = "translate3d(" + x * P + "px," + -(y - 8) * P + "px," + z * P + "px)";
+    node.style.transform = "translate3d(" + x * P + "px," + -(y - 16) * P + "px," + z * P + "px)";
     return node;
   }
 
-  /* Build the player (and grass block) for a skin. Returns the limbs to animate. */
-  function buildModel(model, skin, P, withBlock) {
+  /* Build the player for a skin. Returns the limbs to animate. */
+  function buildModel(model, skin, P) {
     model.textContent = "";
     model.classList.toggle("mc-edged", !!skin.edged);
     var aw = skin.slim ? 3 : 4, legacy = skin.legacy;
-
-    if (withBlock) model.appendChild(at(box(P, [16, 16, 16], 0, blockFaces()), P, 0, -8, 0));
 
     function part(x, y, z, size, base, over, grow) {
       var g = el("mc-part");
@@ -122,20 +111,90 @@
     };
   }
 
+  /*
+   * Nametag lettering: an original blocky pixel font in the style of in-game nametags,
+   * covering everything a Minecraft username can contain (A-Z, a-z, 0-9 and _).
+   * Each glyph is rows of "#" (ink) and "." (blank): 7 rows above the baseline, then
+   * optional descender rows. Glyph width = row length.
+   */
+  var GLYPHS = {
+    A: ".###.|#...#|#...#|#####|#...#|#...#|#...#", B: "####.|#...#|####.|#...#|#...#|#...#|####.",
+    C: ".###.|#...#|#....|#....|#....|#...#|.###.", D: "####.|#...#|#...#|#...#|#...#|#...#|####.",
+    E: "#####|#....|###..|#....|#....|#....|#####", F: "#####|#....|###..|#....|#....|#....|#....",
+    G: ".####|#....|#..##|#...#|#...#|#...#|.####", H: "#...#|#...#|#####|#...#|#...#|#...#|#...#",
+    I: "###|.#.|.#.|.#.|.#.|.#.|###", J: "....#|....#|....#|....#|....#|#...#|.###.",
+    K: "#...#|#..#.|###..|#..#.|#...#|#...#|#...#", L: "#....|#....|#....|#....|#....|#....|#####",
+    M: "#...#|##.##|#.#.#|#...#|#...#|#...#|#...#", N: "#...#|##..#|#.#.#|#..##|#...#|#...#|#...#",
+    O: ".###.|#...#|#...#|#...#|#...#|#...#|.###.", P: "####.|#...#|####.|#....|#....|#....|#....",
+    Q: ".###.|#...#|#...#|#...#|#...#|#..#.|.##.#", R: "####.|#...#|####.|#...#|#...#|#...#|#...#",
+    S: ".####|#....|.###.|....#|....#|#...#|.###.", T: "#####|..#..|..#..|..#..|..#..|..#..|..#..",
+    U: "#...#|#...#|#...#|#...#|#...#|#...#|.###.", V: "#...#|#...#|#...#|#...#|#...#|.#.#.|..#..",
+    W: "#...#|#...#|#...#|#...#|#.#.#|##.##|#...#", X: "#...#|.#.#.|..#..|.#.#.|#...#|#...#|#...#",
+    Y: "#...#|.#.#.|..#..|..#..|..#..|..#..|..#..", Z: "#####|....#|...#.|..#..|.#...|#....|#####",
+    a: ".....|.....|.###.|....#|.####|#...#|.####", b: "#....|#....|#.##.|##..#|#...#|#...#|####.",
+    c: ".....|.....|.###.|#...#|#....|#...#|.###.", d: "....#|....#|.##.#|#..##|#...#|#...#|.####",
+    e: ".....|.....|.###.|#...#|#####|#....|.####", f: "..##|.#..|####|.#..|.#..|.#..|.#..",
+    g: ".....|.....|.####|#...#|#...#|#...#|.####|....#|####.", h: "#....|#....|#.##.|##..#|#...#|#...#|#...#",
+    i: "#|.|#|#|#|#|#", j: "....#|.....|....#|....#|....#|....#|....#|#...#|.###.",
+    k: "#...|#...|#..#|#.#.|##..|#.#.|#..#", l: "#.|#.|#.|#.|#.|#.|.#",
+    m: ".....|.....|##.#.|#.#.#|#.#.#|#...#|#...#", n: ".....|.....|####.|#...#|#...#|#...#|#...#",
+    o: ".....|.....|.###.|#...#|#...#|#...#|.###.", p: ".....|.....|#.##.|##..#|#...#|#...#|####.|#....|#....",
+    q: ".....|.....|.##.#|#..##|#...#|#...#|.####|....#|....#", r: ".....|.....|#.##.|##..#|#....|#....|#....",
+    s: ".....|.....|.####|#....|.###.|....#|####.", t: ".#.|.#.|###|.#.|.#.|.#.|..#",
+    u: ".....|.....|#...#|#...#|#...#|#...#|.####", v: ".....|.....|#...#|#...#|#...#|.#.#.|..#..",
+    w: ".....|.....|#...#|#...#|#.#.#|#.#.#|.####", x: ".....|.....|#...#|.#.#.|..#..|.#.#.|#...#",
+    y: ".....|.....|#...#|#...#|#...#|#...#|.####|....#|####.", z: ".....|.....|#####|...#.|..#..|.#...|#####",
+    "0": ".###.|#...#|#..##|#.#.#|##..#|#...#|.###.", "1": "..#..|.##..|..#..|..#..|..#..|..#..|#####",
+    "2": ".###.|#...#|....#|..##.|.#...|#...#|#####", "3": ".###.|#...#|....#|..##.|....#|#...#|.###.",
+    "4": "...##|..#.#|.#..#|#...#|#####|....#|....#", "5": "#####|#....|####.|....#|....#|#...#|.###.",
+    "6": "..##.|.#...|#....|####.|#...#|#...#|.###.", "7": "#####|#...#|....#|...#.|..#..|..#..|..#..",
+    "8": ".###.|#...#|#...#|.###.|#...#|#...#|.###.", "9": ".###.|#...#|#...#|.####|....#|...#.|.##..",
+    _: ".....|.....|.....|.....|.....|.....|.....|#####"
+  };
+
+  /* Draw text in the nametag font. s = screen pixels per font pixel. */
+  function pixelText(text, s) {
+    var glyphs = [], width = 0, rows = 7;
+    for (var k = 0; k < text.length; k++) {
+      var g = GLYPHS[text[k]];
+      if (!g) continue;
+      g = g.split("|");
+      rows = Math.max(rows, g.length);
+      glyphs.push(g);
+      width += g[0].length + 1;
+    }
+    var c = document.createElement("canvas");
+    c.width = Math.max(1, width) * s;
+    c.height = (rows + 1) * s;
+    var ctx = c.getContext("2d");
+    [["#3f3f3f", 1], ["#ffffff", 0]].forEach(function (pass) {
+      ctx.fillStyle = pass[0];
+      var x0 = 0;
+      glyphs.forEach(function (g) {
+        for (var y = 0; y < g.length; y++)
+          for (var x = 0; x < g[y].length; x++)
+            if (g[y][x] === "#") ctx.fillRect((x0 + x + pass[1]) * s, (y + pass[1]) * s, s, s);
+        x0 += g[0].length + 1;
+      });
+    });
+    c.setAttribute("aria-hidden", "true");
+    return c;
+  }
+
   /* A viewer inside `host`. */
   function Viewer(host, opts) {
     var small = window.innerWidth < 820 && opts.scaleSmall;
     var P = small ? opts.scaleSmall : opts.scale;
-    var top = opts.name !== undefined ? 7 : 1, bottom = 3;
-    var H = (48 + top + bottom) * P, W = 30 * P;
-    var self = this;
+    var top = opts.name !== undefined ? 8 : 1, bottom = 2;
+    var H = (32 + top + bottom) * P, W = 22 * P;
+    var font = P >= 8 ? 3 : 2; // screen pixels per nametag font pixel
 
     host.textContent = "";
     host.classList.add("is-live");
     var scene = el("mc-scene", "width:" + W + "px;height:" + H + "px;perspective:" + 70 * P + "px");
-    var model = el("mc-model", "top:" + (H - (bottom + 24) * P) + "px");
+    var model = el("mc-model", "top:" + (H - (bottom + 16) * P) + "px");
     scene.appendChild(model);
-    var tag = el("mc-nametag", "top:" + (top - 1.5) * P + "px;font-size:" + Math.max(13, 2.4 * P) + "px");
+    var tag = el("mc-nametag", "top:" + (top - 1.5) * P + "px;padding:" + font + "px " + 2 * font + "px");
     if (opts.name !== undefined) scene.appendChild(tag);
     host.appendChild(scene);
 
@@ -146,8 +205,12 @@
     var yaw = -30, pitch = -12, dragging = false, lastX = 0, lastY = 0, idleAt = -1e9, visible = true;
     var limbs = null, t0 = performance.now();
 
-    this.setSkin = function (skin) { limbs = buildModel(model, skin, P, opts.block); };
-    this.setName = function (name) { tag.textContent = name; tag.hidden = !name; };
+    this.setSkin = function (skin) { limbs = buildModel(model, skin, P); };
+    this.setName = function (name) {
+      tag.textContent = "";
+      tag.hidden = !name;
+      if (name) tag.appendChild(pixelText(name, font));
+    };
     this.setSkin(opts.skin || IGUANA);
     if (opts.name !== undefined) this.setName(opts.name);
 
@@ -261,7 +324,7 @@
     dlgError.hidden = true;
     dialog.showModal();
     if (!dlgViewer) {
-      dlgViewer = new Viewer(dialog.querySelector(".mc-viewer"), { scale: 7, scaleSmall: 5, block: true, name: name, skin: mySkin || IGUANA, label: "3D player with the name " + name + " above its head. Drag to turn it." });
+      dlgViewer = new Viewer(dialog.querySelector(".mc-viewer"), { scale: 8, scaleSmall: 6, name: name, skin: mySkin || IGUANA, label: "3D player with the name " + name + " above its head. Drag to turn it." });
     } else {
       dlgViewer.setName(name);
       dlgViewer.wake();
@@ -272,7 +335,7 @@
     document.querySelectorAll(".mc-viewer[data-scale]").forEach(function (host) {
       new Viewer(host, {
         scale: +host.dataset.scale, scaleSmall: +host.dataset.scaleSmall || 0,
-        block: host.dataset.block === "1", name: host.dataset.name, label: host.dataset.label
+        name: host.dataset.name, label: host.dataset.label
       });
     });
     if (typeof HTMLDialogElement === "function") {
