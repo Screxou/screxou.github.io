@@ -1,12 +1,12 @@
 {
   "home": [
     [
-      "What is a clean Minecraft username?",
-      "A clean name is a real word or a tidy short name with no numbers, underscores or extra letters. Traders often call them OG or semi-OG names. They were claimed in Minecraft's early years and almost never become free again. <a href=\"/guides/what-is-an-og-minecraft-username/\">Read the full guide</a>."
-    ],
-    [
       "Do I get the whole account or just the name?",
       "You get the Minecraft (Microsoft) account the name is on, with full access. After the handover you change the email and password so only you control it."
+    ],
+    [
+      "How are accounts obtained?",
+      "We buy Minecraft gift codes in bulk directly from the official Minecraft website, mostly during Mojang's promotional sales, such as the 15th anniversary sale, when prices were discounted by up to around 50%. Every account is created from a legitimately purchased code. We then register a rare username on each account and list it for sale."
     ],
     [
       "How do fresh accounts work?",
@@ -15,10 +15,6 @@
     [
       "How do I pay?",
       "We accept {{payments}}. Open a ticket in our Discord server to get the final price and pay. Middlemen are accepted, with the middleman fee paid by the buyer."
-    ],
-    [
-      "Can I ask for a name that isn't listed?",
-      "Yes. Tell us the name or the style you want (a word, 3 letters, a cape) in the Discord and we'll tell you what we can find and what it would cost."
     ],
     [
       "Are you connected to Mojang or Microsoft?",
