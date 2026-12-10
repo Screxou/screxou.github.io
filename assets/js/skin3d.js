@@ -8,7 +8,8 @@
  *   <div class="mc-viewer" data-scale="26" data-scale-small="16" data-head-only="1"></div>   (just the head)
  *
  * Elements with data-preview="Name" open a dialog that shows that username as an in-game
- * nametag above the player, with the account details below.
+ * nametag above the player, with the account details below. Elements with data-cape="texture.png"
+ * open it with the player wearing that cape, turned to show it from behind.
  */
 (function () {
   "use strict";
@@ -72,6 +73,14 @@
     return out;
   }
 
+  function capeFaces(src) {
+    var rg = regions(0, 0, 10, 16, 1), out = {};
+    // The design (texture front) is on the side facing away from the player, which is the box's back.
+    var swap = { front: rg.back, back: rg.front, left: rg.right, right: rg.left, top: rg.top, bottom: rg.bottom };
+    Object.keys(swap).forEach(function (k) { out[k] = { src: src, tw: 64, th: 32, r: swap[k] }; });
+    return out;
+  }
+
   // Place a node at model position (x right, y up, z toward the viewer), in skin pixels.
   // Everything is shifted down 16 so the player turns around its middle.
   function at(node, P, x, y, z) {
@@ -79,8 +88,8 @@
     return node;
   }
 
-  /* Build the player (or just its head) for a skin. Returns the limbs to animate. */
-  function buildModel(model, skin, P, headOnly) {
+  /* Build the player (or just its head) for a skin, optionally wearing a cape. Returns the parts to animate. */
+  function buildModel(model, skin, P, headOnly, cape) {
     model.textContent = "";
     model.classList.toggle("mc-edged", !!skin.edged);
     var aw = skin.slim ? 3 : 4, legacy = skin.legacy;
@@ -108,12 +117,22 @@
     }
     model.appendChild(part(0, 18, 0, [8, 12, 4], [16, 16], legacy ? null : [16, 32], 0.25));
     model.appendChild(part(0, 28, 0, [8, 8, 8], [0, 0], [32, 0], 0.5));
-    return {
+    var parts = {
       rArm: limb(-(4 + aw / 2), 24, [aw, 12, 4], [40, 16], legacy ? null : [40, 32]),
       lArm: limb(4 + aw / 2, 24, [aw, 12, 4], legacy ? [40, 16] : [32, 48], legacy ? null : [48, 48]),
       rLeg: limb(-2, 12, [4, 12, 4], [0, 16], legacy ? null : [0, 32]),
       lLeg: limb(2, 12, [4, 12, 4], legacy ? [0, 16] : [16, 48], legacy ? null : [0, 48])
     };
+    if (cape) {
+      // The cape hangs from the top of the back and swings out a little.
+      var hinge = at(el("mc-joint"), P, 0, 24, -2.6);
+      var cloth = el("mc-part", "transform:translate3d(0," + 8 * P + "px," + -0.5 * P + "px)");
+      cloth.appendChild(box(P, [10, 16, 1], 0, capeFaces(cape)));
+      hinge.appendChild(cloth);
+      model.appendChild(hinge);
+      parts.cape = hinge;
+    }
+    return parts;
   }
 
   /*
@@ -215,11 +234,15 @@
     scene.setAttribute("role", "img");
     scene.setAttribute("aria-label", opts.label || "3D Minecraft player. Drag or use the arrow keys to turn it.");
 
-    var yaw = -30, pitch = -12, dragging = false, lastX = 0, lastY = 0, idleAt = -1e9, visible = true;
+    var yaw = opts.yaw !== undefined ? opts.yaw : -30, pitch = -12, dragging = false, lastX = 0, lastY = 0, visible = true;
+    // Turning by itself starts at once, or after a pause when asked to face a set angle (e.g. a cape's back).
+    var idleAt = opts.yaw !== undefined ? performance.now() : -1e9;
     var limbs = null, t0 = performance.now();
 
+    var skinNow = opts.skin || IGUANA, capeNow = opts.cape || null;
     this.setSkin = function (skin) {
-      limbs = buildModel(model, skin, P, opts.headOnly);
+      skinNow = skin;
+      limbs = buildModel(model, skin, P, opts.headOnly, capeNow);
       if (opts.name !== undefined) model.appendChild(tag);
     };
     this.setName = function (name) {
@@ -229,7 +252,11 @@
       });
       tag.hidden = !name;
     };
-    this.setSkin(opts.skin || IGUANA);
+    /* Wear a cape (texture URL) or none (null). */
+    this.setCape = function (src) { capeNow = src || null; this.setSkin(skinNow); };
+    /* Turn to an angle, e.g. 160 to show the back. */
+    this.turnTo = function (deg) { yaw = deg; idleAt = performance.now(); };
+    this.setSkin(skinNow);
     if (opts.name !== undefined) this.setName(opts.name);
 
     scene.addEventListener("pointerdown", function (e) {
@@ -272,6 +299,7 @@
         limbs.lArm.style.transform = limbs.lArm.style.transform.replace(/ rotateX\([^)]*\)/, "") + " rotateX(" + -a + "deg)";
         limbs.rLeg.style.transform = limbs.rLeg.style.transform.replace(/ rotateX\([^)]*\)/, "") + " rotateX(" + -a + "deg)";
         limbs.lLeg.style.transform = limbs.lLeg.style.transform.replace(/ rotateX\([^)]*\)/, "") + " rotateX(" + a + "deg)";
+        if (limbs.cape) limbs.cape.style.transform = limbs.cape.style.transform.replace(/ rotateX\([^)]*\)/, "") + " rotateX(" + -(10 + Math.abs(a) * 0.4) + "deg)";
       }
       if (visible && host.isConnected) loop();
     }
@@ -281,13 +309,16 @@
   }
 
   var dialog, dlgViewer, dlgName, dlgBuy;
-  // What every account comes with, listed in the preview.
+  // What every account comes with, listed in the username preview.
   var INCLUDED = ["No bans", "Fresh stats across all servers", "0 playtime, no one has played before", "Comes with the original purchase email"];
+  // What a cape code is, listed in the cape preview.
+  var CAPE_INCLUDED = ["Cape code, redeemable on your own account"];
 
-  /* The preview: a big player standing on grass with the name above its head, details below.
-     `d` is the clicked card's dataset: preview (the name), buy, price, kind, note. */
+  /* The preview: a big player standing on grass, details below.
+     `d` is the clicked card's dataset. Usernames: preview (the name), buy, price, note.
+     Capes: cape (texture URL), capeName, buy, price. */
   function openPreview(d) {
-    var name = d.preview;
+    var isCape = !!d.cape, title = isCape ? d.capeName + " cape" : d.preview;
     if (!dialog) {
       dialog = document.createElement("dialog");
       dialog.className = "mc-dialog";
@@ -297,9 +328,9 @@
         '<div class="mc-viewer mc-viewer-dialog"></div>' +
         '<div class="mc-details">' +
         '<div class="mc-details-head"><h2 id="mc-dialog-title" class="mc-dialog-name"></h2><span class="mc-price"></span></div>' +
-        '<p class="muted small mc-sub">How the name looks above your head in game. Drag the player to turn it.</p>' +
+        '<p class="muted small mc-sub"></p>' +
         '<p class="mc-note-line" hidden></p>' +
-        '<ul class="mc-included">' + INCLUDED.map(function (s) { return "<li>" + s + "</li>"; }).join("") + "</ul>" +
+        '<ul class="mc-included"></ul>' +
         '<a class="btn mc-buy" rel="noopener">Buy on Discord</a>' +
         "</div>";
       document.body.appendChild(dialog);
@@ -308,25 +339,40 @@
       dialog.querySelector(".mc-close").addEventListener("click", function () { dialog.close(); });
       dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
     }
-    dlgName.textContent = name;
+    dlgName.textContent = title;
     dialog.querySelector(".mc-price").textContent = d.price || "";
+    dialog.querySelector(".mc-sub").textContent = isCape
+      ? "How the cape looks on a player. Drag the player to turn it."
+      : "How the name looks above your head in game. Drag the player to turn it.";
     var note = dialog.querySelector(".mc-note-line");
     note.textContent = d.note || "";
     note.hidden = !d.note;
-    dlgBuy.textContent = "Buy " + name + " on Discord";
+    var list = dialog.querySelector(".mc-included");
+    list.textContent = "";
+    (isCape ? CAPE_INCLUDED : INCLUDED).forEach(function (s) {
+      var li = document.createElement("li");
+      li.textContent = s;
+      list.appendChild(li);
+    });
+    dlgBuy.textContent = "Buy " + (isCape ? "the " + title : title) + " on Discord";
     dlgBuy.href = d.buy || "/";
     dialog.showModal();
     dialog.scrollTop = 0;
+    var label = isCape ? "3D player wearing the " + title + ". Drag to turn it."
+                       : "3D player with the name " + title + " above its head. Drag to turn it.";
     if (!dlgViewer) {
       var roomy = window.innerHeight >= 980;
       dlgViewer = new Viewer(dialog.querySelector(".mc-viewer"), {
-        scale: roomy ? 10 : 8, scaleSmall: 7, ground: true, name: name, skin: IGUANA,
-        label: "3D player with the name " + name + " above its head. Drag to turn it."
+        scale: roomy ? 10 : 8, scaleSmall: 7, ground: true, skin: IGUANA,
+        name: isCape ? "" : title, cape: isCape ? d.cape : null, yaw: isCape ? 160 : -30, label: label
       });
     } else {
-      dlgViewer.setName(name);
+      dlgViewer.setName(isCape ? "" : title);
+      dlgViewer.setCape(isCape ? d.cape : null);
+      dlgViewer.turnTo(isCape ? 160 : -30);
       dlgViewer.wake();
     }
+    dialog.querySelector(".mc-scene").setAttribute("aria-label", label);
   }
 
   function init() {
@@ -346,7 +392,7 @@
     });
     if (typeof HTMLDialogElement === "function") {
       document.addEventListener("click", function (e) {
-        var btn = e.target.closest && e.target.closest("[data-preview]");
+        var btn = e.target.closest && e.target.closest("[data-preview],[data-cape]");
         if (!btn) return;
         e.preventDefault();
         openPreview(btn.dataset);

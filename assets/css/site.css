@@ -350,6 +350,17 @@ a.ncard:hover .nametag { transform: scale(1.07); }
 .ncard-note { display: block; padding: 4px 14px 0; color: var(--muted); font-size: .82rem; }
 .ncard::after { content: ""; display: block; height: 12px; }
 .ncard.is-sold { opacity: .5; }
+/* Cape codes: the cape picture, its name, then price */
+.cape-grid .ncard-art { height: 136px; }
+.ncard .pcard-cape {
+  display: block; width: 60px; height: 96px; image-rendering: pixelated;
+  transform: perspective(240px) rotateY(-18deg); outline: 2px solid rgba(0, 0, 0, .45);
+  box-shadow: 0 12px 22px rgba(0, 0, 0, .45); transition: transform .25s ease;
+}
+a.ncard:hover .pcard-cape { transform: perspective(240px) rotateY(18deg); }
+.ncard-title { display: block; padding: 12px 14px 0; font-weight: 800; font-size: 1.05rem; line-height: 1.3; }
+.cape-grid .ncard-foot { padding-top: 6px; }
+.ncard-nocape { font: 700 2rem var(--pixel); color: var(--muted); }
 @media (max-width: 520px) { .name-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .ncard-art { height: 80px; } }
 @media (prefers-reduced-motion: reduce) { .ncard, .ncard * { transition: none !important; } a.ncard:hover { transform: none; } }
 

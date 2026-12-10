@@ -40,6 +40,8 @@ CATEGORIES = [
 
 # "1y5 — $280", "Raket - $50", "Abc – $1,200"
 ITEM_LINE = re.compile(r"^\s*[`*_]*([A-Za-z0-9_]{3,16})[`*_]*\s*[—–-]+\s*(\$\s?[\d,]+(?:\.\d+)?)\s*$")
+# Cape names can be several words: "Purple Heart - $12"
+CAPE_LINE = re.compile(r"^\s*[`*_]*([A-Za-z0-9_'’ ]{2,40}?)[`*_]*\s*[—–-]+\s*(\$\s?[\d,]+(?:\.\d+)?)\s*$")
 
 
 def fetch_messages(channel_id, token):
@@ -91,10 +93,10 @@ def parse(messages):
                 continue
             items = found.setdefault(key, [])
             for line in embed_lines(embed):
-                m = ITEM_LINE.match(line)
+                m = (CAPE_LINE if key in ("minecon", "other_capes") else ITEM_LINE).match(line)
                 if not m:
                     continue
-                item = {"name": m.group(1), "price": m.group(2).replace(" ", ""), "status": "available"}
+                item = {"name": m.group(1).strip(), "price": m.group(2).replace(" ", ""), "status": "available"}
                 if note:
                     item["note"] = note
                 items.append(item)

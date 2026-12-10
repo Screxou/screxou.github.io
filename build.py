@@ -76,9 +76,9 @@ PAGES = [
         "path": "minecraft-capes/",
         "src": "capes.html",
         "nav": "Other Capes",
-        "crumb": "Other Minecraft Capes",
-        "title": "Rare Minecraft Capes for Sale | Cape Accounts | Iguana Alts",
-        "desc": "Minecraft accounts with rare and limited capes beyond Minecon. See which cape accounts are in stock and buy through our Discord.",
+        "crumb": "Minecraft Cape Codes",
+        "title": "Minecraft Cape Codes for Sale | Redeem on Your Own Account | Iguana Alts",
+        "desc": "Minecraft cape codes you redeem on your own account. See each cape on a 3D player and buy through our Discord.",
     },
     {
         "path": "how-it-works/",
@@ -118,7 +118,7 @@ STOCK_LABELS = {
     "four_letter": "4 letter names",
     "clean": "clean names",
     "minecon": "Minecon cape accounts",
-    "other_capes": "cape accounts",
+    "other_capes": "cape codes",
 }
 NAME_KIND = {"three_char": "3 character name", "four_letter": "4 letter name", "clean": "Clean name"}
 
@@ -141,6 +141,8 @@ def render_stock(key):
     out = ['<div class="stock">']
     if available:
         hint = " &middot; click a name to see it on a 3D player" if not show_cape and any(USERNAME.match(i["name"]) for i in available) else ""
+        if key == "other_capes":
+            hint = " &middot; click a cape to see it on a 3D player"
         out.append(f'<p class="stock-meta">{len(available)} available &middot; updated {TODAY.strftime("%d %B %Y")}{hint}</p>')
     else:
         out.append(
@@ -151,7 +153,9 @@ def render_stock(key):
         )
 
     rows = available + sold
-    if rows and not show_cape:
+    if rows and key == "other_capes":
+        out.append(render_cape_cards(rows))
+    elif rows and not show_cape:
         out.append(render_name_cards(key, rows))
     elif rows:
         show_note = any(i.get("note") for i in rows)
@@ -200,6 +204,34 @@ def render_name_cards(key, rows):
             attrs += f' data-preview="{esc(name)}"'
         out.append(f'<li><a class="ncard" {attrs}>{tag}<span class="ncard-foot">'
                    f'<span class="ncard-price">{esc(price)}</span><span class="ncard-cta">View &rarr;</span></span>{note_html}</a></li>')
+    out.append("</ul>")
+    return "\n".join(out)
+
+
+def cape_slug(name):
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
+def render_cape_cards(rows):
+    """Cape codes as a grid of cards with each cape's picture. Clicking one shows it on the 3D player.
+    Pictures come from _src/capes/<slug>-texture.png (see _src/tools/make_capes.py)."""
+    invite = esc(CONFIG["discord_invite"])
+    out = ['<ul class="name-grid cape-grid">']
+    for item in rows:
+        cape = str(item.get("cape") or item["name"])
+        slug, price = cape_slug(cape), str(item.get("price", "Offer"))
+        has_art = (ROOT / "assets" / "images" / "capes" / f"{slug}-texture.png").exists()
+        art = (f'<img class="pcard-cape" src="/assets/images/capes/{slug}.png" alt="{esc(cape)} cape" width="60" height="96" loading="lazy">'
+               if has_art else '<span class="ncard-nocape">?</span>')
+        inner = (f'<span class="ncard-art ncard-art-cape">{art}</span><span class="ncard-title">{esc(cape)}</span>'
+                 f'<span class="ncard-foot"><span class="ncard-price">{esc(price)}</span>')
+        if item.get("status") == "sold":
+            out.append(f'<li><div class="ncard is-sold">{inner}<span class="tag sold">Sold</span></span></div></li>')
+            continue
+        attrs = f'href="{invite}" rel="noopener" data-buy="{invite}" data-price="{esc(price)}" data-cape-name="{esc(cape)}"'
+        if has_art:
+            attrs += f' data-cape="/assets/images/capes/{slug}-texture.png"'
+        out.append(f'<li><a class="ncard" {attrs}>{inner}<span class="ncard-cta">{"View" if has_art else "Buy"} &rarr;</span></span></a></li>')
     out.append("</ul>")
     return "\n".join(out)
 
@@ -335,7 +367,7 @@ def footer_html():
     <div class="container footer-grid">
       <div>
         <a class="brand" href="/"><img src="{esc(CONFIG['logo_header'])}" alt="" width="28" height="28"> {esc(CONFIG['site_name'])}</a>
-        <p class="muted">Minecraft usernames, Minecon and rare cape accounts, and fresh Minecraft accounts. Selling since {esc(CONFIG['selling_since'])}, with {esc(CONFIG['accounts_sold'])} accounts sold and {esc(CONFIG['usd_handled'])} USD handled.</p>
+        <p class="muted">Minecraft usernames, Minecon cape accounts, cape codes and fresh Minecraft accounts. Selling since {esc(CONFIG['selling_since'])}, with {esc(CONFIG['accounts_sold'])} accounts sold and {esc(CONFIG['usd_handled'])} USD handled.</p>
         <p class="muted">Every order goes through our Discord server. <a href="{esc(CONFIG['discord_invite'])}" rel="noopener">Join here</a>.</p>
         <p class="muted small">Iguana Alts is not affiliated with, endorsed by or connected to Mojang Studios or Microsoft. Minecraft is a trademark of Mojang Studios.</p>
       </div>

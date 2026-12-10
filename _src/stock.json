@@ -540,34 +540,29 @@
   ],
   "other_capes": [
     {
-      "name": "On request",
+      "name": "Home",
       "price": "$5",
-      "status": "available",
-      "cape": "Home"
+      "status": "available"
     },
     {
-      "name": "On request",
+      "name": "Menace",
       "price": "$5",
-      "status": "available",
-      "cape": "Menace"
+      "status": "available"
     },
     {
-      "name": "On request",
+      "name": "Purple Heart",
       "price": "$12",
-      "status": "available",
-      "cape": "Purple Heart"
+      "status": "available"
     },
     {
-      "name": "On request",
+      "name": "Minecraft Experience",
       "price": "$45",
-      "status": "available",
-      "cape": "Experience"
+      "status": "available"
     },
     {
-      "name": "On request",
+      "name": "Moonlight Trail",
       "price": "$60",
-      "status": "available",
-      "cape": "Moonlight"
+      "status": "available"
     }
   ]
 }

@@ -47,6 +47,20 @@ You can still add stock for lists your channel doesn't have an embed for (for ex
 ```
 Then run `python build.py`, commit and push. Lists that come from Discord (`three_char`, `four_letter`, `clean`) are overwritten on the next sync, so change those in Discord.
 
+## Cape codes (Other Capes)
+
+Other Capes lists cape codes, one entry per cape, named the way NameMC names it:
+```json
+"other_capes": [
+  { "name": "Purple Heart", "price": "$12", "status": "available" }
+]
+```
+A "Capes" post in the stock channel works too: one cape per line, like `Purple Heart - $12`.
+
+Each card shows the cape's picture, and the 3D preview puts the cape on the player. For a new cape, save its texture
+(the 64x32 PNG from the cape's NameMC page) as `_src/capes/purple-heart-texture.png` (the name in lowercase, spaces as `-`),
+then run `python _src/tools/make_capes.py` and `python build.py`. A cape without a picture still lists, with a Buy link.
+
 ## Editing text
 
 - Page text: `_src/pages/*.html`

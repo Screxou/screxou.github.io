@@ -121,16 +121,12 @@
   ],
   "capes": [
     [
-      "Can I buy a Minecraft cape directly?",
-      "Not for Java Edition. Mojang gives capes out for events and contributions instead of selling them, so the only way to get a rare cape is to own an account that already has it."
+      "What is a cape code?",
+      "A code that adds the cape to a Minecraft account. You redeem it on your own account."
     ],
     [
-      "Does the cape come with the account?",
-      "Yes. Capes are tied to the account, so when you receive the account you own the cape too."
-    ],
-    [
-      "Can I check a cape before buying?",
-      "Yes. Look the username up on a public Minecraft profile site, which shows every cape on the account."
+      "Do I need to give you my account?",
+      "No. You redeem the code yourself, on your own account."
     ],
     [
       "Can I switch which cape I wear?",
