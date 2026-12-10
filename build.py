@@ -243,16 +243,18 @@ def stock_summary(key):
     return " &middot; ".join(parts)
 
 
-def sample_name(key, fallback):
-    for i in available_items(key):
-        if USERNAME.match(str(i["name"])):
-            return esc(i["name"])
-    return esc(fallback)
+def sample_name(key, fallback, prefer=None):
+    """A name to show on a homepage card: `prefer` while it's in stock, else the first listed name."""
+    names = [str(i["name"]) for i in available_items(key) if USERNAME.match(str(i["name"]))]
+    for n in names:
+        if prefer and n.lower() == prefer.lower():
+            return esc(n)
+    return esc(names[0] if names else fallback)
 
 
 def fill_tokens(body):
     body = re.sub(r"\{\{summary:(\w+)\}\}", lambda m: stock_summary(m.group(1)), body)
-    body = re.sub(r"\{\{sample:(\w+):(\w+)\}\}", lambda m: sample_name(m.group(1), m.group(2)), body)
+    body = re.sub(r"\{\{sample:(\w+):(\w+)(?::(\w+))?\}\}", lambda m: sample_name(m.group(1), m.group(2), m.group(3)), body)
     body = re.sub(r"\{\{stock:(\w+)\}\}", lambda m: render_stock(m.group(1)), body)
     body = re.sub(r"\{\{faq:(\w+)\}\}", lambda m: render_faq(m.group(1)), body)
     body = re.sub(r"\{\{reviews(?::(\d+))?\}\}", lambda m: render_reviews(int(m.group(1)) if m.group(1) else None), body)
