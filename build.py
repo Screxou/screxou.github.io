@@ -412,8 +412,11 @@ def layout(page, body, schemas):
   <meta property="og:title" content="{esc(page['title'])}">
   <meta property="og:description" content="{esc(page['desc'])}">
   <meta property="og:url" content="{canonical}">
-  <meta property="og:image" content="{url(CONFIG['logo_icon'].lstrip('/'))}">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="{url('assets/images/og-banner.png')}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Iguana Alts: Minecraft usernames, Minecon capes, cape codes and fresh accounts">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0d1310">
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/favicon-48.png">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
