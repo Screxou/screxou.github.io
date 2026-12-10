@@ -218,8 +218,8 @@ a.card:hover { border-color: var(--accent); }
 @keyframes bob { 50% { transform: translateY(-8px); } }
 @media (prefers-reduced-motion: reduce) { .hero-art img { animation: none; } }
 @media (min-width: 900px) {
-  .hero-small .container { position: relative; padding-right: 150px; }
-  .hero-small .container::after {
+  .hero-small:not(.no-head) .container { position: relative; padding-right: 150px; }
+  .hero-small:not(.no-head) .container::after {
     content: ""; position: absolute; right: 0; bottom: -6px; width: 112px; height: 112px;
     background: url(/assets/images/mc/iguana-head.png) no-repeat center / contain;
   }
@@ -257,12 +257,13 @@ a.card:hover { border-color: var(--accent); }
 .mc-box, .mc-part, .mc-joint { left: 0; top: 0; }
 .mc-face { position: absolute; left: 0; top: 0; background-repeat: no-repeat; image-rendering: pixelated; backface-visibility: hidden; }
 .mc-edged .mc-face { box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, .55); }
+.mc-tag3d { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; pointer-events: none; }
 .mc-nametag {
-  position: absolute; left: 50%; transform: translate(-50%, -100%); white-space: nowrap; pointer-events: none;
+  position: absolute; left: 0; top: 0; transform-origin: 0 0; backface-visibility: hidden; white-space: nowrap;
   background: rgba(0, 0, 0, .4); line-height: 0;
 }
 .mc-nametag canvas { display: block; image-rendering: pixelated; }
-.mc-nametag[hidden] { display: none; }
+.mc-tag3d[hidden] { display: none; }
 .hero-art { position: relative; }
 .mc-hint { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; bottom: -34px; z-index: 1; margin: 0; text-align: center; color: #fff; font-size: .85rem; font-weight: 700; text-shadow: 0 1px 3px #000, 0 0 2px #000; pointer-events: none; }
 .hero-art .mc-viewer:not(.is-live) + .mc-hint { display: none; }

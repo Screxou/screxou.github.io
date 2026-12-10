@@ -194,8 +194,14 @@
     var scene = el("mc-scene", "width:" + W + "px;height:" + H + "px;perspective:" + 70 * P + "px");
     var model = el("mc-model", "top:" + (H - (bottom + 16) * P) + "px");
     scene.appendChild(model);
-    var tag = el("mc-nametag", "top:" + (top - 1.5) * P + "px;padding:" + font + "px " + 2 * font + "px");
-    if (opts.name !== undefined) scene.appendChild(tag);
+    // The nametag is part of the model, so it turns with the player. It has a front and a
+    // back face, so the name reads the right way round from either side.
+    var tag = at(el("mc-tag3d"), P, 0, 33.5, 0);
+    var tagFaces = ["", "rotateY(180deg) "].map(function (turn) {
+      var f = el("mc-nametag", "padding:" + font + "px " + 2 * font + "px;transform:" + turn + "translate(-50%,-100%)");
+      tag.appendChild(f);
+      return f;
+    });
     host.appendChild(scene);
 
     scene.tabIndex = 0;
@@ -205,11 +211,16 @@
     var yaw = -30, pitch = -12, dragging = false, lastX = 0, lastY = 0, idleAt = -1e9, visible = true;
     var limbs = null, t0 = performance.now();
 
-    this.setSkin = function (skin) { limbs = buildModel(model, skin, P); };
+    this.setSkin = function (skin) {
+      limbs = buildModel(model, skin, P);
+      if (opts.name !== undefined) model.appendChild(tag);
+    };
     this.setName = function (name) {
-      tag.textContent = "";
+      tagFaces.forEach(function (f) {
+        f.textContent = "";
+        if (name) f.appendChild(pixelText(name, font));
+      });
       tag.hidden = !name;
-      if (name) tag.appendChild(pixelText(name, font));
     };
     this.setSkin(opts.skin || IGUANA);
     if (opts.name !== undefined) this.setName(opts.name);
