@@ -6,6 +6,7 @@ It writes plain HTML pages, sitemap.xml and robots.txt into this folder, ready f
 """
 
 import datetime
+import hashlib
 import html
 import json
 import re
@@ -18,6 +19,7 @@ CONFIG = json.loads((SRC / "config.json").read_text(encoding="utf-8"))
 STOCK = json.loads((SRC / "stock.json").read_text(encoding="utf-8"))
 FAQS = json.loads((SRC / "faq.json").read_text(encoding="utf-8"))
 REVIEWS = json.loads((SRC / "reviews.json").read_text(encoding="utf-8"))["reviews"]
+CSS_VERSION = hashlib.md5((ROOT / "assets" / "css" / "site.css").read_bytes()).hexdigest()[:8]
 TODAY = datetime.date.today()
 
 # One entry per page. "path" is the URL path ("" = homepage). "nav" puts it in the top menu.
@@ -319,8 +321,8 @@ def layout(page, body, schemas):
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/site.css">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Pixelify+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/site.css?v={CSS_VERSION}">
 {adsense}{ld}
 </head>
 <body>
