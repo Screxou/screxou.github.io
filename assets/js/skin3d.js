@@ -5,6 +5,7 @@
  * Drag (or use the arrow keys) to turn it 360 degrees.
  *
  *   <div class="mc-viewer" data-scale="8" data-scale-small="5" data-name="Screxou"></div>
+ *   <div class="mc-viewer" data-scale="26" data-scale-small="16" data-head-only="1"></div>   (just the head)
  *
  * Buttons with data-preview="Name" open a dialog that shows that username as an in-game
  * nametag, and lets the visitor try it on their own skin (read in the browser only).
@@ -78,8 +79,8 @@
     return node;
   }
 
-  /* Build the player for a skin. Returns the limbs to animate. */
-  function buildModel(model, skin, P) {
+  /* Build the player (or just its head) for a skin. Returns the limbs to animate. */
+  function buildModel(model, skin, P, headOnly) {
     model.textContent = "";
     model.classList.toggle("mc-edged", !!skin.edged);
     var aw = skin.slim ? 3 : 4, legacy = skin.legacy;
@@ -101,6 +102,10 @@
       return joint;
     }
 
+    if (headOnly) {
+      model.appendChild(part(0, 16, 0, [8, 8, 8], [0, 0], [32, 0], 0.5)); // centred on the pivot
+      return null;
+    }
     model.appendChild(part(0, 18, 0, [8, 12, 4], [16, 16], legacy ? null : [16, 32], 0.25));
     model.appendChild(part(0, 28, 0, [8, 8, 8], [0, 0], [32, 0], 0.5));
     return {
@@ -187,12 +192,13 @@
     var P = small ? opts.scaleSmall : opts.scale;
     var top = opts.name !== undefined ? 8 : 1, bottom = 2;
     var H = (32 + top + bottom) * P, W = 22 * P;
+    if (opts.headOnly) { H = W = 13 * P; top = bottom = 0; opts.name = undefined; }
     var font = P >= 8 ? 3 : 2; // screen pixels per nametag font pixel
 
     host.textContent = "";
     host.classList.add("is-live");
     var scene = el("mc-scene", "width:" + W + "px;height:" + H + "px;perspective:" + 70 * P + "px");
-    var model = el("mc-model", "top:" + (H - (bottom + 16) * P) + "px");
+    var model = el("mc-model", "top:" + (opts.headOnly ? H / 2 : H - (bottom + 16) * P) + "px");
     scene.appendChild(model);
     // The nametag is part of the model, so it turns with the player. It has a front and a
     // back face, so the name reads the right way round from either side.
@@ -212,7 +218,7 @@
     var limbs = null, t0 = performance.now();
 
     this.setSkin = function (skin) {
-      limbs = buildModel(model, skin, P);
+      limbs = buildModel(model, skin, P, opts.headOnly);
       if (opts.name !== undefined) model.appendChild(tag);
     };
     this.setName = function (name) {
@@ -346,7 +352,7 @@
     document.querySelectorAll(".mc-viewer[data-scale]").forEach(function (host) {
       new Viewer(host, {
         scale: +host.dataset.scale, scaleSmall: +host.dataset.scaleSmall || 0,
-        name: host.dataset.name, label: host.dataset.label
+        name: host.dataset.name, label: host.dataset.label, headOnly: host.dataset.headOnly === "1"
       });
     });
     if (typeof HTMLDialogElement === "function") {
