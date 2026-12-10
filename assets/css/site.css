@@ -91,6 +91,8 @@ a.card:hover { border-color: var(--accent); color: var(--text); }
 .card h3 { margin: 0; }
 .card p { color: var(--muted); margin: 0; flex: 1; }
 .card .more { color: var(--accent); font-weight: 700; }
+.tp-cta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; color: var(--muted); font-weight: 700; }
+
 /* Homepage product cards: soft, rounded, with a small picture on top */
 .product-cards { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
 .pcard {

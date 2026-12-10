@@ -278,6 +278,7 @@ def fill_simple(text):
         "{{owner}}": esc(CONFIG["owner"]),
         "{{payments}}": esc(CONFIG["payment_methods"]),
         "{{since}}": esc(CONFIG["selling_since"]),
+        "{{trustpilot}}": esc(CONFIG["trustpilot"]),
     }
     for token, value in simple.items():
         text = text.replace(token, value)
@@ -379,6 +380,7 @@ def footer_html():
         <strong>Contact</strong>
         <a href="{esc(CONFIG['discord_invite'])}" rel="noopener">Discord server</a>
         <a href="{esc(CONFIG['discord_profile'])}" rel="noopener">Discord: {esc(CONFIG['owner'])}</a>
+        <a href="{esc(CONFIG['trustpilot'])}" rel="noopener">Trustpilot reviews</a>
       </div>
     </div>
     <div class="container small muted copyright">&copy; {TODAY.year} {esc(CONFIG['site_name'])}. All rights reserved.</div>
@@ -460,7 +462,7 @@ def build_page(page):
             "url": url(""),
             "logo": url(CONFIG["logo_icon"].lstrip("/")),
             "foundingDate": CONFIG["selling_since"],
-            "sameAs": [CONFIG["discord_invite"]],
+            "sameAs": [CONFIG["discord_invite"], CONFIG["trustpilot"]],
         })
         schemas.append({"@context": "https://schema.org", "@type": "WebSite", "name": CONFIG["site_name"], "url": url("")})
     if crumb_schema:
