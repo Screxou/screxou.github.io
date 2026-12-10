@@ -7,8 +7,8 @@
  *   <div class="mc-viewer" data-scale="8" data-scale-small="5" data-name="Screxou"></div>
  *   <div class="mc-viewer" data-scale="26" data-scale-small="16" data-head-only="1"></div>   (just the head)
  *
- * Buttons with data-preview="Name" open a dialog that shows that username as an in-game
- * nametag, and lets the visitor try it on their own skin (read in the browser only).
+ * Elements with data-preview="Name" open a dialog that shows that username as an in-game
+ * nametag above the player, with the account details below.
  */
 (function () {
   "use strict";
@@ -280,28 +280,9 @@
     loop();
   }
 
-  /* Read a skin file the visitor picks. Nothing is uploaded. */
-  function readSkin(file, done) {
-    if (!file || !/^image\/png$/.test(file.type)) return done("Pick a Minecraft skin PNG file.");
-    var reader = new FileReader();
-    reader.onload = function () {
-      var img = new Image();
-      img.onload = function () {
-        if (img.width !== 64 || (img.height !== 64 && img.height !== 32)) return done("That isn't a Minecraft skin (it should be 64×64 pixels).");
-        var c = document.createElement("canvas"); c.width = 64; c.height = img.height;
-        var g = c.getContext("2d"); g.drawImage(img, 0, 0);
-        var legacy = img.height === 32;
-        var slim = !legacy && g.getImageData(54, 20, 2, 1).data[3] === 0 && g.getImageData(55, 20, 1, 1).data[3] === 0;
-        done(null, { src: reader.result, slim: slim, legacy: legacy });
-      };
-      img.onerror = function () { done("That file couldn't be read as an image."); };
-      img.src = reader.result;
-    };
-    reader.readAsDataURL(file);
-  }
-
-  /* ------------------------------------------------------------------ name preview dialog */
-  var dialog, dlgViewer, dlgName, dlgBuy, dlgReset, dlgError, mySkin = null;
+  var dialog, dlgViewer, dlgName, dlgBuy;
+  // What every account comes with, listed in the preview.
+  var INCLUDED = ["No bans", "Fresh stats across all servers", "0 playtime, no one has played before", "Comes with the original purchase email"];
 
   /* The preview: a big player standing on grass with the name above its head, details below.
      `d` is the clicked card's dataset: preview (the name), buy, price, kind, note. */
@@ -317,51 +298,29 @@
         '<div class="mc-details">' +
         '<div class="mc-details-head"><h2 id="mc-dialog-title" class="mc-dialog-name"></h2><span class="mc-price"></span></div>' +
         '<p class="muted small mc-sub">How the name looks above your head in game. Drag the player to turn it.</p>' +
-        '<dl class="mc-facts"></dl>' +
-        '<p class="mc-error small" role="alert" hidden></p>' +
-        '<div class="mc-dialog-actions">' +
+        '<p class="mc-note-line" hidden></p>' +
+        '<ul class="mc-included">' + INCLUDED.map(function (s) { return "<li>" + s + "</li>"; }).join("") + "</ul>" +
         '<a class="btn mc-buy" rel="noopener">Buy on Discord</a>' +
-        '<label class="btn btn-ghost btn-sm">Try it on my skin<input type="file" accept="image/png" hidden></label>' +
-        '<button type="button" class="btn btn-ghost btn-sm mc-reset" hidden>Back to the Iguana skin</button>' +
-        "</div>" +
-        '<p class="muted small mc-note">Your skin file stays on your device. It is never uploaded.</p>' +
         "</div>";
       document.body.appendChild(dialog);
       dlgName = dialog.querySelector(".mc-dialog-name");
       dlgBuy = dialog.querySelector(".mc-buy");
-      dlgReset = dialog.querySelector(".mc-reset");
-      dlgError = dialog.querySelector(".mc-error");
       dialog.querySelector(".mc-close").addEventListener("click", function () { dialog.close(); });
       dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
-      dialog.querySelector("input[type=file]").addEventListener("change", function (e) {
-        readSkin(e.target.files[0], function (err, skin) {
-          dlgError.hidden = !err; dlgError.textContent = err || "";
-          if (skin) { mySkin = skin; dlgViewer.setSkin(skin); dlgReset.hidden = false; }
-        });
-        e.target.value = "";
-      });
-      dlgReset.addEventListener("click", function () { mySkin = null; dlgViewer.setSkin(IGUANA); dlgReset.hidden = true; });
     }
     dlgName.textContent = name;
     dialog.querySelector(".mc-price").textContent = d.price || "";
-    var facts = dialog.querySelector(".mc-facts");
-    facts.textContent = "";
-    [["Type", d.kind], ["Length", name.length + " characters"], ["Notes", d.note], ["Access", "Full access, yours to keep"]]
-      .forEach(function (f) {
-        if (!f[1]) return;
-        var row = el("mc-fact"), dt = document.createElement("dt"), dd = document.createElement("dd");
-        dt.textContent = f[0]; dd.textContent = f[1];
-        row.appendChild(dt); row.appendChild(dd); facts.appendChild(row);
-      });
+    var note = dialog.querySelector(".mc-note-line");
+    note.textContent = d.note || "";
+    note.hidden = !d.note;
     dlgBuy.textContent = "Buy " + name + " on Discord";
     dlgBuy.href = d.buy || "/";
-    dlgError.hidden = true;
     dialog.showModal();
     dialog.scrollTop = 0;
     if (!dlgViewer) {
-      var roomy = window.innerHeight >= 820;
+      var roomy = window.innerHeight >= 980;
       dlgViewer = new Viewer(dialog.querySelector(".mc-viewer"), {
-        scale: roomy ? 10 : 8, scaleSmall: 7, ground: true, name: name, skin: mySkin || IGUANA,
+        scale: roomy ? 10 : 8, scaleSmall: 7, ground: true, name: name, skin: IGUANA,
         label: "3D player with the name " + name + " above its head. Drag to turn it."
       });
     } else {
