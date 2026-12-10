@@ -20,6 +20,8 @@ STOCK = json.loads((SRC / "stock.json").read_text(encoding="utf-8"))
 FAQS = json.loads((SRC / "faq.json").read_text(encoding="utf-8"))
 REVIEWS = json.loads((SRC / "reviews.json").read_text(encoding="utf-8"))["reviews"]
 CSS_VERSION = hashlib.md5((ROOT / "assets" / "css" / "site.css").read_bytes()).hexdigest()[:8]
+JS_VERSION = hashlib.md5((ROOT / "assets" / "js" / "skin3d.js").read_bytes()).hexdigest()[:8]
+USERNAME = re.compile(r"^[A-Za-z0-9_]{3,16}$")
 TODAY = datetime.date.today()
 
 # One entry per page. "path" is the URL path ("" = homepage). "nav" puts it in the top menu.
@@ -137,7 +139,8 @@ def render_stock(key):
 
     out = ['<div class="stock">']
     if available:
-        out.append(f'<p class="stock-meta">{len(available)} available &middot; updated {TODAY.strftime("%d %B %Y")}</p>')
+        hint = " &middot; click Preview to see a name on a 3D player" if any(USERNAME.match(i["name"]) for i in available) else ""
+        out.append(f'<p class="stock-meta">{len(available)} available &middot; updated {TODAY.strftime("%d %B %Y")}{hint}</p>')
     else:
         out.append(
             '<div class="stock-empty">'
@@ -162,7 +165,11 @@ def render_stock(key):
             if is_sold:
                 cells += '<td><span class="tag sold">Sold</span></td>'
             else:
-                cells += f'<td><a class="btn btn-sm" href="{esc(CONFIG["discord_invite"])}" rel="noopener">Buy</a></td>'
+                preview = ""
+                if USERNAME.match(item["name"]):
+                    preview = (f'<button type="button" class="btn btn-ghost btn-sm" data-preview="{esc(item["name"])}" '
+                               f'data-buy="{esc(CONFIG["discord_invite"])}">Preview</button> ')
+                cells += f'<td class="actions">{preview}<a class="btn btn-sm" href="{esc(CONFIG["discord_invite"])}" rel="noopener">Buy</a></td>'
             out.append(f'<tr class="{"is-sold" if is_sold else ""}">{cells}</tr>')
         out.append("</tbody></table></div>")
     out.append("</div>")
@@ -323,6 +330,7 @@ def layout(page, body, schemas):
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Pixelify+Sans:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/site.css?v={CSS_VERSION}">
+  <script src="/assets/js/skin3d.js?v={JS_VERSION}" defer></script>
 {adsense}{ld}
 </head>
 <body>

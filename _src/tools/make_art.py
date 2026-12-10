@@ -6,8 +6,11 @@ Reads  assets/images/mc/iguana-skin.png  (a 64x64 Minecraft skin, slim arms)
 Writes assets/images/mc/
   iguana-render.png   the full character standing on a grass block (homepage hero)
   iguana-head.png     just the head (page headers)
-  grass-side.png      grass block side tile (ground strips)
-  dirt.png            dirt tile (footer)
+  grass-side.png      grass block side tile (ground strips, 3D viewer)
+  grass-top.png       grass block top tile (3D viewer)
+  dirt.png            dirt tile (footer, 3D viewer)
+  iguana-skin-display.png  the skin with pure black lifted to charcoal, so the 3D viewer
+                           shows its shape against the dark page
 
 The block textures are drawn here from random noise, not copied from the game.
 Run it again if the skin changes.
@@ -195,7 +198,11 @@ def main():
     head = render([HEAD], scale=14 * ss, yaw=-32, pitch=18, pad=0.5)
     finish(head, ss).save(OUT / "iguana-head.png", optimize=True)
 
-    for name, tile in (("grass-side", GRASS_SIDE), ("dirt", DIRT_TILE)):
+    display = SKIN.copy()
+    display.putdata([(46, 48, 54, a) if (r, g, b) == (0, 0, 0) and a else (r, g, b, a) for r, g, b, a in SKIN.getdata()])
+    display.save(OUT / "iguana-skin-display.png", optimize=True)
+
+    for name, tile in (("grass-side", GRASS_SIDE), ("grass-top", GRASS_TOP), ("dirt", DIRT_TILE)):
         tile.resize((64, 64), Image.NEAREST).save(OUT / f"{name}.png", optimize=True)
 
     for f in sorted(OUT.glob("*.png")):
