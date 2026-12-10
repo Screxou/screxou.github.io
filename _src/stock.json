@@ -538,5 +538,36 @@
       "cape": "Minecon 2016"
     }
   ],
-  "other_capes": []
+  "other_capes": [
+    {
+      "name": "On request",
+      "price": "$5",
+      "status": "available",
+      "cape": "Home"
+    },
+    {
+      "name": "On request",
+      "price": "$5",
+      "status": "available",
+      "cape": "Menace"
+    },
+    {
+      "name": "On request",
+      "price": "$12",
+      "status": "available",
+      "cape": "Purple Heart"
+    },
+    {
+      "name": "On request",
+      "price": "$45",
+      "status": "available",
+      "cape": "Experience"
+    },
+    {
+      "name": "On request",
+      "price": "$60",
+      "status": "available",
+      "cape": "Moonlight"
+    }
+  ]
 }
