@@ -48,11 +48,6 @@
       "name": "ik5",
       "price": "$250",
       "status": "available"
-    },
-    {
-      "name": "y36",
-      "price": "$250",
-      "status": "available"
     }
   ],
   "four_letter": [
@@ -516,11 +511,6 @@
     {
       "name": "trods",
       "price": "$25",
-      "status": "available"
-    },
-    {
-      "name": "Raket",
-      "price": "$50",
       "status": "available"
     },
     {
