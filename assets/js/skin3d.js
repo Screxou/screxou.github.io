@@ -190,13 +190,14 @@
   function Viewer(host, opts) {
     var small = window.innerWidth < 820 && opts.scaleSmall;
     var P = small ? opts.scaleSmall : opts.scale;
-    var top = opts.name !== undefined ? 8 : 1, bottom = 2;
+    var top = opts.name !== undefined ? 8 : 1, bottom = opts.ground ? 4 : 2;
     var H = (32 + top + bottom) * P, W = 22 * P;
     if (opts.headOnly) { H = W = 13 * P; top = bottom = 0; opts.name = undefined; }
     var font = P >= 8 ? 3 : 2; // screen pixels per nametag font pixel
 
     host.textContent = "";
     host.classList.add("is-live");
+    if (opts.ground) host.style.setProperty("--ground", bottom * P + "px"); // grass strip the feet stand on
     var scene = el("mc-scene", "width:" + W + "px;height:" + H + "px;perspective:" + 70 * P + "px");
     var model = el("mc-model", "top:" + (opts.headOnly ? H / 2 : H - (bottom + 16) * P) + "px");
     scene.appendChild(model);
@@ -302,23 +303,29 @@
   /* ------------------------------------------------------------------ name preview dialog */
   var dialog, dlgViewer, dlgName, dlgBuy, dlgReset, dlgError, mySkin = null;
 
-  function openPreview(name, buyHref) {
+  /* The preview: a big player standing on grass with the name above its head, details below.
+     `d` is the clicked card's dataset: preview (the name), buy, price, kind, note. */
+  function openPreview(d) {
+    var name = d.preview;
     if (!dialog) {
       dialog = document.createElement("dialog");
       dialog.className = "mc-dialog";
       dialog.setAttribute("aria-labelledby", "mc-dialog-title");
       dialog.innerHTML =
         '<button type="button" class="mc-close" aria-label="Close">&times;</button>' +
-        '<h2 id="mc-dialog-title">Preview: <span class="mc-dialog-name"></span></h2>' +
-        '<p class="muted small">How the name looks above your head in game. Drag the player to turn it.</p>' +
         '<div class="mc-viewer mc-viewer-dialog"></div>' +
+        '<div class="mc-details">' +
+        '<div class="mc-details-head"><h2 id="mc-dialog-title" class="mc-dialog-name"></h2><span class="mc-price"></span></div>' +
+        '<p class="muted small mc-sub">How the name looks above your head in game. Drag the player to turn it.</p>' +
+        '<dl class="mc-facts"></dl>' +
         '<p class="mc-error small" role="alert" hidden></p>' +
         '<div class="mc-dialog-actions">' +
+        '<a class="btn mc-buy" rel="noopener">Buy on Discord</a>' +
         '<label class="btn btn-ghost btn-sm">Try it on my skin<input type="file" accept="image/png" hidden></label>' +
         '<button type="button" class="btn btn-ghost btn-sm mc-reset" hidden>Back to the Iguana skin</button>' +
-        '<a class="btn mc-buy" rel="noopener">Buy on Discord</a>' +
         "</div>" +
-        '<p class="muted small mc-note">Your skin file stays on your device. It is never uploaded.</p>';
+        '<p class="muted small mc-note">Your skin file stays on your device. It is never uploaded.</p>' +
+        "</div>";
       document.body.appendChild(dialog);
       dlgName = dialog.querySelector(".mc-dialog-name");
       dlgBuy = dialog.querySelector(".mc-buy");
@@ -336,12 +343,27 @@
       dlgReset.addEventListener("click", function () { mySkin = null; dlgViewer.setSkin(IGUANA); dlgReset.hidden = true; });
     }
     dlgName.textContent = name;
+    dialog.querySelector(".mc-price").textContent = d.price || "";
+    var facts = dialog.querySelector(".mc-facts");
+    facts.textContent = "";
+    [["Type", d.kind], ["Length", name.length + " characters"], ["Notes", d.note], ["Access", "Full access, yours to keep"]]
+      .forEach(function (f) {
+        if (!f[1]) return;
+        var row = el("mc-fact"), dt = document.createElement("dt"), dd = document.createElement("dd");
+        dt.textContent = f[0]; dd.textContent = f[1];
+        row.appendChild(dt); row.appendChild(dd); facts.appendChild(row);
+      });
     dlgBuy.textContent = "Buy " + name + " on Discord";
-    dlgBuy.href = buyHref;
+    dlgBuy.href = d.buy || "/";
     dlgError.hidden = true;
     dialog.showModal();
+    dialog.scrollTop = 0;
     if (!dlgViewer) {
-      dlgViewer = new Viewer(dialog.querySelector(".mc-viewer"), { scale: 8, scaleSmall: 6, name: name, skin: mySkin || IGUANA, label: "3D player with the name " + name + " above its head. Drag to turn it." });
+      var roomy = window.innerHeight >= 820;
+      dlgViewer = new Viewer(dialog.querySelector(".mc-viewer"), {
+        scale: roomy ? 10 : 8, scaleSmall: 7, ground: true, name: name, skin: mySkin || IGUANA,
+        label: "3D player with the name " + name + " above its head. Drag to turn it."
+      });
     } else {
       dlgViewer.setName(name);
       dlgViewer.wake();
@@ -368,10 +390,11 @@
         var btn = e.target.closest && e.target.closest("[data-preview]");
         if (!btn) return;
         e.preventDefault();
-        openPreview(btn.dataset.preview, btn.dataset.buy || "/");
+        openPreview(btn.dataset);
       });
     } else {
-      document.querySelectorAll("[data-preview]").forEach(function (b) { b.hidden = true; });
+      // No dialog support: hide Preview buttons; name cards keep working as links to the Discord.
+      document.querySelectorAll("button[data-preview]").forEach(function (b) { b.hidden = true; });
     }
   }
 

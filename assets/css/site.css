@@ -122,13 +122,13 @@ a.card:hover { border-color: var(--accent); color: var(--text); }
   color: rgb(var(--tint)); background: rgba(var(--tint), .12); border: 1px solid rgba(var(--tint), .3);
 }
 .pcard .more { color: var(--accent); font-weight: 700; font-size: .92rem; }
-.pcard .nametag {
+.nametag {
   font-family: var(--pixel); font-weight: 600; font-size: 1.7rem; line-height: 1; color: #fff;
   padding: 8px 16px 10px; border-radius: 10px; background: rgba(0, 0, 0, .45);
   text-shadow: 3px 3px 0 #3f3f3f; transition: transform .25s ease;
 }
-.pcard .nametag.is-drawn { padding: 10px 14px; line-height: 0; }
-.pcard .nametag canvas { display: block; image-rendering: pixelated; }
+.nametag.is-drawn { padding: 10px 14px; line-height: 0; }
+.nametag canvas { display: block; image-rendering: pixelated; }
 .pcard .pcard-cape {
   display: block; width: 60px; height: 96px; image-rendering: pixelated;
   transform: perspective(240px) rotateY(-18deg); outline: 2px solid rgba(0, 0, 0, .45);
@@ -324,25 +324,73 @@ a.card:hover { border-color: var(--accent); }
 .mc-hint { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; bottom: -34px; z-index: 1; margin: 0; text-align: center; color: #fff; font-size: .85rem; font-weight: 700; text-shadow: 0 1px 3px #000, 0 0 2px #000; pointer-events: none; }
 .hero-art .mc-viewer:not(.is-live) + .mc-hint { display: none; }
 
+/* Username stock: a grid of name cards */
+.name-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+.name-grid li { margin: 0; }
+.ncard {
+  height: 100%; display: flex; flex-direction: column; overflow: hidden; color: var(--text); text-decoration: none;
+  background: var(--card); border: 1px solid rgba(255, 255, 255, .08); border-radius: 16px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .3); transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+a.ncard:hover, a.ncard:focus-visible {
+  color: var(--text); transform: translateY(-3px); border-color: rgba(95, 208, 104, .55);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .45), 0 0 0 1px rgba(95, 208, 104, .2);
+}
+.ncard-art {
+  height: 96px; display: grid; place-items: center; padding: 0 10px;
+  background: radial-gradient(110% 90% at 50% 115%, rgba(95, 208, 104, .28), transparent 65%), linear-gradient(180deg, #0b1220, #101a16);
+  border-bottom: 1px solid rgba(255, 255, 255, .06);
+}
+.ncard-art .nametag { max-width: 100%; font-size: 1.3rem; transition: transform .25s ease; }
+.ncard-art .nametag canvas { max-width: 100%; height: auto; }
+a.ncard:hover .nametag { transform: scale(1.07); }
+.ncard-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px 0; }
+.ncard-price { color: var(--gold); font-weight: 800; font-size: 1.1rem; }
+.ncard-cta { color: var(--accent); font-weight: 700; font-size: .88rem; }
+.ncard-note { display: block; padding: 4px 14px 0; color: var(--muted); font-size: .82rem; }
+.ncard::after { content: ""; display: block; height: 12px; }
+.ncard.is-sold { opacity: .5; }
+@media (max-width: 520px) { .name-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .ncard-art { height: 80px; } }
+@media (prefers-reduced-motion: reduce) { .ncard, .ncard * { transition: none !important; } a.ncard:hover { transform: none; } }
+
 td.actions { text-align: right; }
 td.actions .btn + .btn { margin-left: 6px; }
 
 .mc-dialog {
-  width: min(520px, calc(100vw - 24px)); max-height: calc(100vh - 24px); padding: 22px 22px 16px;
-  background: var(--bg-2); color: var(--text); border: 3px solid var(--edge);
-  box-shadow: var(--bevel), 0 24px 70px rgba(0, 0, 0, .65);
+  width: min(560px, calc(100vw - 24px)); max-height: calc(100vh - 24px); padding: 0; overflow-y: auto;
+  background: var(--bg-2); color: var(--text); border: 1px solid rgba(255, 255, 255, .1); border-radius: 22px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .7);
 }
-.mc-dialog::backdrop { background: rgba(0, 0, 0, .7); }
-.mc-dialog h2 { margin: 0 40px 4px 0; font-size: 1.4rem; overflow-wrap: anywhere; }
-.mc-dialog .mc-viewer {
-  margin: 12px 0; border: 3px solid var(--edge); box-shadow: var(--bevel);
-  background: radial-gradient(260px 220px at 50% 55%, rgba(95, 208, 104, .18), transparent 70%), linear-gradient(180deg, #0a1020, #0f1a15);
+.mc-dialog::backdrop { background: rgba(0, 0, 0, .72); backdrop-filter: blur(3px); }
+/* The stage: night sky, the player standing on a strip of grass */
+.mc-dialog .mc-viewer-dialog {
+  position: relative; align-items: flex-end; padding-top: 18px; overflow: hidden;
+  background: radial-gradient(70% 60% at 50% 70%, rgba(95, 208, 104, .2), transparent 70%), linear-gradient(180deg, #0a1020, #0f1a15);
 }
-.mc-close { position: absolute; top: 10px; right: 12px; width: 38px; height: 38px; font-size: 1.6rem; line-height: 1; background: none; border: 0; color: var(--muted); cursor: pointer; }
-.mc-close:hover { color: var(--text); }
+.mc-viewer-dialog::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: var(--ground, 40px);
+  background: url(/assets/images/mc/grass-side.png) repeat-x 0 0 / var(--ground, 40px) var(--ground, 40px);
+  box-shadow: inset 0 -10px 16px rgba(0, 0, 0, .35);
+}
+.mc-viewer-dialog .mc-scene { z-index: 1; }
+.mc-details { padding: 20px 22px 18px; }
+.mc-details-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.mc-dialog h2 { margin: 0; font-size: 1.6rem; overflow-wrap: anywhere; }
+.mc-price { color: var(--gold); font-weight: 800; font-size: 1.5rem; white-space: nowrap; }
+.mc-sub { margin: 2px 0 14px; }
+.mc-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 16px; }
+.mc-fact { background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .07); border-radius: 12px; padding: 8px 12px; }
+.mc-fact dt { color: var(--muted); font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.mc-fact dd { margin: 0; font-weight: 700; }
+.mc-fact:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.mc-close {
+  position: absolute; top: 10px; right: 10px; z-index: 2; width: 40px; height: 40px; font-size: 1.6rem; line-height: 1;
+  border-radius: 50%; border: 0; background: rgba(0, 0, 0, .45); color: #fff; cursor: pointer;
+}
+.mc-close:hover { background: rgba(0, 0, 0, .7); }
 .mc-dialog-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .mc-dialog-actions label { cursor: pointer; }
-.mc-dialog-actions .mc-buy { margin-left: auto; }
+.mc-dialog-actions .mc-buy { flex: 1 1 100%; text-align: center; }
 .mc-error { color: #f08a8a; margin: 0 0 10px; }
 .mc-note { margin: 12px 0 0; }
 

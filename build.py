@@ -120,6 +120,7 @@ STOCK_LABELS = {
     "minecon": "Minecon cape accounts",
     "other_capes": "cape accounts",
 }
+NAME_KIND = {"three_char": "3 character name", "four_letter": "4 letter name", "clean": "Clean name"}
 
 
 def esc(value):
@@ -139,7 +140,7 @@ def render_stock(key):
 
     out = ['<div class="stock">']
     if available:
-        hint = " &middot; click Preview to see a name on a 3D player" if any(USERNAME.match(i["name"]) for i in available) else ""
+        hint = " &middot; click a name to see it on a 3D player" if not show_cape and any(USERNAME.match(i["name"]) for i in available) else ""
         out.append(f'<p class="stock-meta">{len(available)} available &middot; updated {TODAY.strftime("%d %B %Y")}{hint}</p>')
     else:
         out.append(
@@ -150,7 +151,9 @@ def render_stock(key):
         )
 
     rows = available + sold
-    if rows:
+    if rows and not show_cape:
+        out.append(render_name_cards(key, rows))
+    elif rows:
         show_note = any(i.get("note") for i in rows)
         head = "<th>Name</th>" + ("<th>Cape</th>" if show_cape else "") + ("<th>Notes</th>" if show_note else "") + "<th>Price</th><th></th>"
         out.append(f'<div class="table-wrap"><table><thead><tr>{head}</tr></thead><tbody>')
@@ -173,6 +176,31 @@ def render_stock(key):
             out.append(f'<tr class="{"is-sold" if is_sold else ""}">{cells}</tr>')
         out.append("</tbody></table></div>")
     out.append("</div>")
+    return "\n".join(out)
+
+
+def render_name_cards(key, rows):
+    """Username stock as a grid of cards. Each name is drawn as a nametag; clicking one opens the 3D preview.
+    Without JavaScript the card links straight to the Discord."""
+    invite = esc(CONFIG["discord_invite"])
+    kind = NAME_KIND.get(key, "Username")
+    out = ['<ul class="name-grid">']
+    for item in rows:
+        name, price, note = str(item["name"]), str(item.get("price", "Offer")), str(item.get("note", ""))
+        tag = f'<span class="ncard-art"><span class="nametag" data-pixel-text="3">{esc(name)}</span></span>'
+        note_html = f'<span class="ncard-note">{esc(note)}</span>' if note else ""
+        if item.get("status") == "sold":
+            out.append(f'<li><div class="ncard is-sold">{tag}<span class="ncard-foot">'
+                       f'<span class="ncard-price">{esc(price)}</span><span class="tag sold">Sold</span></span>{note_html}</div></li>')
+            continue
+        attrs = f'href="{invite}" rel="noopener" data-buy="{invite}" data-price="{esc(price)}" data-kind="{esc(kind)}"'
+        if note:
+            attrs += f' data-note="{esc(note)}"'
+        if USERNAME.match(name):
+            attrs += f' data-preview="{esc(name)}"'
+        out.append(f'<li><a class="ncard" {attrs}>{tag}<span class="ncard-foot">'
+                   f'<span class="ncard-price">{esc(price)}</span><span class="ncard-cta">View &rarr;</span></span>{note_html}</a></li>')
+    out.append("</ul>")
     return "\n".join(out)
 
 
