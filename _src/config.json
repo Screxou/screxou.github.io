@@ -12,5 +12,7 @@
   "logo_icon": "/assets/images/favicon-512.png",
   "stock_channel_id": "1569036359585239232",
   "selling_since": "2022",
-  "trustpilot": "https://www.trustpilot.com/review/iguanaalts.com"
+  "trustpilot": "https://www.trustpilot.com/review/iguanaalts.com",
+  "vouch_channel_id": "1156216733770715239",
+  "vouch_hide": []
 }

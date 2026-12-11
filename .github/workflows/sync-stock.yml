@@ -42,6 +42,13 @@ jobs:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
         run: python sync_stock.py
 
+      - name: "Pull vouches from the vouch channel"
+        if: steps.token.outputs.ok == 'true'
+        continue-on-error: true
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+        run: python sync_vouches.py
+
       - name: Rebuild pages
         if: steps.token.outputs.ok == 'true'
         run: python build.py
@@ -49,12 +56,12 @@ jobs:
       - name: Publish if stock changed
         if: steps.token.outputs.ok == 'true'
         run: |
-          if git diff --quiet -- _src/stock.json; then
-            echo "Stock unchanged, nothing to publish."
+          if git diff --quiet -- _src/stock.json && git diff --quiet -- _src/vouches.json && [ -z "$(git ls-files --others --exclude-standard _src/vouches.json)" ]; then
+            echo "Stock and vouches unchanged, nothing to publish."
             exit 0
           fi
           git config user.name "stock-sync"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Update stock from Discord"
+          git commit -m "Update stock and vouches from Discord"
           git push
