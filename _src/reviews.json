@@ -1,14 +1,82 @@
 {
-  "_how_to_edit": "Vouches from the Discord vouch channel, shown on the site. The homepage shows all of them; product pages show the first 3. Keep each one close to the buyer's own words.",
+  "_how_to_edit": "Discord vouches and Trustpilot reviews, shown on the site. Copy each one exactly as posted. A Trustpilot review has \"source\": \"trustpilot\", \"stars\" (1-5), \"title\", and \"name\"/\"date\" when known (left empty they show as 'Trustpilot reviewer'). The homepage shows all of them in two scrolling rows, Trustpilot and Discord mixed; product pages show the first 3 of that mix.",
   "reviews": [
-    {"name": "Tin", "date": "Oct 2026", "text": "Good response time. Kept it professional. Bought a clean name account for ~$400. Would definitely recommend."},
-    {"name": "Oskar", "date": "Nov 2026", "text": "Bought a $300 account. Because of my country restrictions I had problems with some payment methods, but Screxou was very flexible and we found a way! Definitely recommend. Fast and good service."},
-    {"name": "1maxi_", "date": "Nov 2026", "text": "Deal of $400+. Helped me during the payment and always finds a way to conclude it."},
-    {"name": "hii", "date": "Nov 2026", "text": "Nicest guy I've met. Super patient and professional, gave me a lot of payment options. 100% trustable. $50+ purchase."},
-    {"name": "PSE", "date": "Nov 2026", "text": "$300 account. Quick responses, great service. Been buying for a while now."},
-    {"name": "Chris", "date": "Oct 2026", "text": "Professional and guided me throughout the whole process. Recommended."},
-    {"name": "Redie13", "date": "Nov 2026", "text": "Quick deal, very fair price, very easy deal."},
-    {"name": "Deafn", "date": "Oct 2026", "text": "Quick response, easy payment, full guide sent as well. Paid $45."},
-    {"name": "zotiyac", "date": "Oct 2026", "text": "Took 10 minutes."}
+    {
+      "source": "trustpilot",
+      "stars": 5,
+      "title": "w guy",
+      "text": "w guy, very easy and quick, will buy from again.",
+      "name": "",
+      "date": ""
+    },
+    {
+      "source": "trustpilot",
+      "stars": 5,
+      "title": "Very reliable",
+      "text": "Very reliable, Good deals",
+      "name": "",
+      "date": ""
+    },
+    {
+      "source": "trustpilot",
+      "stars": 5,
+      "title": "actually good",
+      "text": "goated claimer and owner really great guy helpful and nice best out there for everything he has",
+      "name": "",
+      "date": ""
+    },
+    {
+      "source": "trustpilot",
+      "stars": 5,
+      "title": "Reliable person",
+      "text": "Reliable person, respectful and fast responses.",
+      "name": "",
+      "date": ""
+    },
+    {
+      "name": "Tin",
+      "date": "Oct 2026",
+      "text": "Good response time. Kept it professional. Bought a clean name account for ~$400. Would definitely recommend."
+    },
+    {
+      "name": "Oskar",
+      "date": "Nov 2026",
+      "text": "Bought a $300 account. Because of my country restrictions I had problems with some payment methods, but Screxou was very flexible and we found a way! Definitely recommend. Fast and good service."
+    },
+    {
+      "name": "1maxi_",
+      "date": "Nov 2026",
+      "text": "Deal of $400+. Helped me during the payment and always finds a way to conclude it."
+    },
+    {
+      "name": "hii",
+      "date": "Nov 2026",
+      "text": "Nicest guy I've met. Super patient and professional, gave me a lot of payment options. 100% trustable. $50+ purchase."
+    },
+    {
+      "name": "PSE",
+      "date": "Nov 2026",
+      "text": "$300 account. Quick responses, great service. Been buying for a while now."
+    },
+    {
+      "name": "Chris",
+      "date": "Oct 2026",
+      "text": "Professional and guided me throughout the whole process. Recommended."
+    },
+    {
+      "name": "Redie13",
+      "date": "Nov 2026",
+      "text": "Quick deal, very fair price, very easy deal."
+    },
+    {
+      "name": "Deafn",
+      "date": "Oct 2026",
+      "text": "Quick response, easy payment, full guide sent as well. Paid $45."
+    },
+    {
+      "name": "zotiyac",
+      "date": "Oct 2026",
+      "text": "Took 10 minutes."
+    }
   ]
 }

@@ -201,6 +201,36 @@ tr.is-sold td { opacity: .55; }
 .review { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; display: flex; flex-direction: column; gap: 10px; }
 .review blockquote { margin: 0; flex: 1; }
 .review figcaption { font-size: .9rem; }
+.review { border-radius: 14px; }
+.review-title { font-size: 1rem; color: var(--text); }
+.review-src { align-self: flex-start; font-size: .75rem; font-weight: 800; letter-spacing: .02em; color: #c9cdfb; background: rgba(88, 101, 242, .18); border-radius: 999px; padding: 3px 10px; }
+.tp-stars { display: inline-flex; gap: 3px; line-height: 1; }
+.tp-star { width: 20px; height: 20px; display: grid; place-items: center; background: #00b67a; color: #fff; font-size: 14px; }
+.tp-star.off { background: #3a4640; }
+.tp-stars-lg .tp-star { width: 24px; height: 24px; font-size: 17px; }
+
+/* Homepage reviews: two slow scrolling rows */
+.reviews-head { text-align: center; }
+.tp-summary { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center; color: var(--text); text-decoration: none; margin-top: 4px; }
+.tp-summary:hover strong { text-decoration: underline; }
+.tp-word { color: #00b67a; font-weight: 800; }
+.review-rows { display: grid; gap: 16px; margin: 28px 0 22px; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.rv-row { overflow: hidden; }
+.rv-track { display: flex; width: max-content; animation: rv-scroll calc(var(--n) * 7s) linear infinite; }
+.rv-reverse .rv-track { animation-direction: reverse; }
+.review-rows:hover .rv-track, .review-rows:focus-within .rv-track { animation-play-state: paused; }
+.rv-track .review { width: 300px; margin: 0 16px 0 0; flex: none; }
+.rv-track .review blockquote { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+@keyframes rv-scroll { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .rv-track { animation: none; }
+  .review-rows { -webkit-mask-image: none; mask-image: none; }
+  .rv-row { overflow-x: auto; padding: 0 16px 10px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  .rv-track .review[aria-hidden="true"] { display: none; }
+}
+@media (max-width: 600px) { .rv-track .review { width: 250px; } }
+
 
 /* Footer */
 .site-footer { border-top: 1px solid var(--line); padding: 48px 0 24px; background: var(--bg-2); }

@@ -245,17 +245,64 @@ def render_faq(key):
     return "\n".join(parts)
 
 
-def render_reviews(limit=None):
-    items = REVIEWS[:limit] if limit else REVIEWS
-    parts = ['<div class="reviews">']
-    for r in items:
-        parts.append(
-            f'<figure class="review">'
+def star_tiles(n, size=""):
+    n = int(n)
+    tiles = "".join(f'<span class="tp-star{"" if i < n else " off"}">&#9733;</span>' for i in range(5))
+    return f'<span class="tp-stars{size}" aria-label="{n} out of 5 stars" role="img">{tiles}</span>'
+
+
+def ordered_reviews():
+    """Trustpilot reviews and Discord vouches, mixed one by one, Trustpilot first."""
+    tp = [r for r in REVIEWS if r.get("source") == "trustpilot"]
+    dc = [r for r in REVIEWS if r.get("source") != "trustpilot"]
+    return mix(tp, dc)
+
+
+def mix(a, b):
+    out = []
+    for i in range(max(len(a), len(b))):
+        out += ([a[i]] if i < len(a) else []) + ([b[i]] if i < len(b) else [])
+    return out
+
+
+def review_card(r, hidden=False):
+    is_tp = r.get("source") == "trustpilot"
+    top = star_tiles(r.get("stars", 5)) if is_tp else '<span class="review-src">Discord vouch</span>'
+    title = f'<strong class="review-title">{esc(r["title"])}</strong>' if r.get("title") else ""
+    name = esc(r.get("name") or ("Trustpilot reviewer" if is_tp else "Buyer"))
+    tab = ' tabindex="-1"' if hidden else ""
+    where = f'<a href="{esc(r.get("url") or CONFIG["trustpilot"])}" rel="noopener"{tab}>Trustpilot</a>' if is_tp else "Discord"
+    date = f' &middot; {esc(r["date"])}' if r.get("date") else ""
+    aria = ' aria-hidden="true"' if hidden else ""
+    return (f'<figure class="review{" review-tp" if is_tp else ""}"{aria}>{top}{title}'
             f'<blockquote>{esc(r["text"])}</blockquote>'
-            f'<figcaption><strong>{esc(r["name"])}</strong> <span class="muted">&middot; Discord vouch &middot; {esc(r["date"])}</span></figcaption></figure>'
-        )
-    parts.append("</div>")
-    return "\n".join(parts)
+            f'<figcaption><strong>{name}</strong> <span class="muted">&middot; {where}{date}</span></figcaption></figure>')
+
+
+def render_reviews(limit=None):
+    if limit:
+        return '<div class="reviews">' + "".join(review_card(r) for r in ordered_reviews()[:limit]) + "</div>"
+    tp = [r for r in REVIEWS if r.get("source") == "trustpilot"]
+    dc = [r for r in REVIEWS if r.get("source") != "trustpilot"]
+    rows = [mix(tp[0::2], dc[0::2]), mix(tp[1::2], dc[1::2])]
+    out = ['<div class="review-rows">']
+    for i, row in enumerate(rows):
+        cards = "".join(review_card(r) for r in row)
+        copy = "".join(review_card(r, hidden=True) for r in row)
+        out.append(f'<div class="rv-row{" rv-reverse" if i else ""}"><div class="rv-track" style="--n:{len(row)}">{cards}{copy}</div></div>')
+    out.append("</div>")
+    return "".join(out)
+
+
+def tp_summary():
+    tp = [r for r in REVIEWS if r.get("source") == "trustpilot"]
+    if not tp:
+        return ""
+    n = len(tp)
+    avg = sum(int(r.get("stars", 5)) for r in tp) / n
+    words = f"{n} five-star review{'s' if n != 1 else ''}" if avg == 5 else f"Rated {avg:.1f}/5 from {n} review{'s' if n != 1 else ''}"
+    return (f'<a class="tp-summary" href="{esc(CONFIG["trustpilot"])}" rel="noopener">{star_tiles(round(avg), " tp-stars-lg")}'
+            f'<span><strong>{words}</strong> on <span class="tp-word">&#9733; Trustpilot</span></span></a>')
 
 
 def faq_schema(keys):
@@ -279,6 +326,7 @@ def fill_simple(text):
         "{{payments}}": esc(CONFIG["payment_methods"]),
         "{{since}}": esc(CONFIG["selling_since"]),
         "{{trustpilot}}": esc(CONFIG["trustpilot"]),
+        "{{tp_summary}}": tp_summary(),
     }
     for token, value in simple.items():
         text = text.replace(token, value)
