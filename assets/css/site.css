@@ -213,7 +213,8 @@ tr.is-sold td { opacity: .55; }
 .center { text-align: center; }
 
 /* Homepage reviews: two slow scrolling rows */
-.reviews-head { text-align: center; }
+.reviews-head, .reviews-foot { text-align: center; }
+.reviews-foot .tp-cta { justify-content: center; }
 .tp-summary { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center; color: var(--text); text-decoration: none; margin-top: 4px; }
 .tp-summary:hover strong { text-decoration: underline; }
 .tp-word { color: #00b67a; font-weight: 800; }
@@ -227,12 +228,14 @@ tr.is-sold td { opacity: .55; }
 .rv-track .review blockquote { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 @keyframes rv-scroll { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) {
-  .rv-track { animation: none; }
-  .review-rows { -webkit-mask-image: none; mask-image: none; }
-  .rv-row { overflow-x: auto; padding: 0 16px 10px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
-  .rv-track .review[aria-hidden="true"] { display: none; }
+  /* Computers with animations turned off: a still, centred grid of the first cards instead of moving rows. */
+  .review-rows { width: min(100% - 40px, var(--max)); margin: 28px auto 22px; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .rv-row { overflow: visible; }
+  .rv-track { animation: none; width: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .rv-track .review { width: auto; margin: 0; }
+  .rv-track .review[aria-hidden="true"], .rv-track .review:nth-child(n+4) { display: none; }
 }
-@media (max-width: 600px) { .rv-track .review { width: 250px; } }
+@media (max-width: 600px) and (prefers-reduced-motion: no-preference) { .rv-track .review { width: 250px; } }
 
 
 /* Footer */
