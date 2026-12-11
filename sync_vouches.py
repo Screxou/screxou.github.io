@@ -4,7 +4,8 @@ Uses the same bot and DISCORD_BOT_TOKEN as sync_stock.py; the bot needs View Cha
 Read Message History in the vouch channel (config.json: vouch_channel_id).
 
 Each vouch keeps the buyer's display name, the month it was posted and the text as written
-(mentions become @names, custom emoji are dropped). Messages that aren't vouches are skipped:
+(mentions become @names, custom emoji and links are dropped, and the '+vouch @Screxou' opener is
+trimmed). Giveaway wins are left out, since they aren't purchases. Messages that aren't vouches are skipped:
 empty or picture-only messages, very short ones, and bot/system messages without text.
 To hide one vouch, put its "id" from vouches.json in config.json "vouch_hide".
 
@@ -19,6 +20,7 @@ import os
 import re
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.request
 from collections import Counter
@@ -29,6 +31,11 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "_src" / "vouches.json"
 CONFIG = json.loads((ROOT / "_src" / "config.json").read_text(encoding="utf-8"))
 MIN_LETTERS = 4
+OWNER = CONFIG.get("owner", "Screxou")
+# Giveaway wins aren't purchases, so they're left out.
+SKIP = re.compile(r"\b(giveaway|gw)\b", re.I)
+# "+vouch", "+ Vouch,", "vouch.", "+rep", "re-vouch", typos like "+voch" at the start of a message.
+LEADING = re.compile(r"^\s*(?:\+\s*|re-)?(?:vouch|voch|vouce|vouches|rep)\b[\s,.!:;-]*|^\s*@" + re.escape(OWNER) + r"\b[\s,.!:;-]*|^\s*\+\s*", re.I)
 
 
 def get(url, token):
@@ -61,6 +68,25 @@ def display_name(user):
     return (user.get("global_name") or user.get("username") or "").strip()
 
 
+def public_name(raw):
+    """Fancy Unicode letters become plain ones; symbol-only names and deleted users become 'Discord buyer'."""
+    name = unicodedata.normalize("NFKC", raw or "").strip()
+    if not any(ch.isalnum() for ch in name) or name.lower() == "deleted user":
+        return "Discord buyer"
+    return name[:32]
+
+
+def display_text(text):
+    """Drop the '+vouch @Screxou' opener so the card starts with what the buyer said."""
+    rest, prev = text, None
+    while rest != prev:
+        prev, rest = rest, LEADING.sub("", rest, count=1)
+    rest = rest.strip()
+    if len(re.findall(r"[A-Za-z]", rest)) < 2:
+        return "+vouch"
+    return rest[0].upper() + rest[1:]
+
+
 def clean_text(msg):
     text = msg.get("content") or ""
     names = {u["id"]: display_name(u) for u in msg.get("mentions") or []}
@@ -85,8 +111,10 @@ def parse(messages):
         text = clean_text(msg)
         if author.get("bot") or len(re.findall(r"[A-Za-z]", text)) < MIN_LETTERS:
             continue
+        if SKIP.search(text):
+            continue
         when = datetime.fromisoformat(msg["timestamp"].replace("Z", "+00:00"))
-        vouches.append({"id": msg["id"], "name": display_name(author), "date": when.strftime("%b %Y"), "text": text})
+        vouches.append({"id": msg["id"], "name": public_name(display_name(author)), "date": when.strftime("%b %Y"), "text": display_text(text)})
     print("Message shapes:", dict(shapes))
     return vouches
 

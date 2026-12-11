@@ -19,6 +19,11 @@ CONFIG = json.loads((SRC / "config.json").read_text(encoding="utf-8"))
 STOCK = json.loads((SRC / "stock.json").read_text(encoding="utf-8"))
 FAQS = json.loads((SRC / "faq.json").read_text(encoding="utf-8"))
 REVIEWS = json.loads((SRC / "reviews.json").read_text(encoding="utf-8"))["reviews"]
+_vouch_file = SRC / "vouches.json"
+_hidden = set(json.loads((SRC / "config.json").read_text(encoding="utf-8")).get("vouch_hide", []))
+# Discord vouches, newest first (synced every hour by sync_vouches.py)
+VOUCHES = [dict(v, source="discord") for v in reversed(json.loads(_vouch_file.read_text(encoding="utf-8"))["vouches"]) if v["id"] not in _hidden] if _vouch_file.exists() else []
+TRUSTPILOT = [r for r in REVIEWS if r.get("source") == "trustpilot"]
 CSS_VERSION = hashlib.md5((ROOT / "assets" / "css" / "site.css").read_bytes()).hexdigest()[:8]
 JS_VERSION = hashlib.md5((ROOT / "assets" / "js" / "skin3d.js").read_bytes()).hexdigest()[:8]
 USERNAME = re.compile(r"^[A-Za-z0-9_]{3,16}$")
@@ -102,6 +107,14 @@ PAGES = [
         "parent": ("Guides", "guides/"),
         "title": "Minecon Capes List: Every MINECON Cape (2011 to 2016) and How Rare Each One Is",
         "desc": "A list of every Minecon cape from 2011 to 2016: where each event was held, what the cape shows, how it was given out and why none can be earned today.",
+    },
+    {
+        "path": "reviews/",
+        "src": "reviews.html",
+        "nav": "Reviews",
+        "crumb": "Reviews",
+        "title": "Iguana Alts Reviews | Every Discord Vouch & Trustpilot Review",
+        "desc": "Every review of Iguana Alts: Trustpilot reviews and every vouch buyers have left in our Discord since 2024, updated automatically.",
     },
     {
         "path": "guides/",
@@ -251,11 +264,14 @@ def star_tiles(n, size=""):
     return f'<span class="tp-stars{size}" aria-label="{n} out of 5 stars" role="img">{tiles}</span>'
 
 
+def featured_vouches(n=20):
+    """The newest vouches with a sentence or so of text, for the homepage rows and product pages."""
+    return [v for v in VOUCHES if len(v["text"]) >= 30][:n]
+
+
 def ordered_reviews():
-    """Trustpilot reviews and Discord vouches, mixed one by one, Trustpilot first."""
-    tp = [r for r in REVIEWS if r.get("source") == "trustpilot"]
-    dc = [r for r in REVIEWS if r.get("source") != "trustpilot"]
-    return mix(tp, dc)
+    """Trustpilot reviews and featured Discord vouches, mixed one by one, Trustpilot first."""
+    return mix(TRUSTPILOT, featured_vouches())
 
 
 def mix(a, b):
@@ -282,8 +298,7 @@ def review_card(r, hidden=False):
 def render_reviews(limit=None):
     if limit:
         return '<div class="reviews">' + "".join(review_card(r) for r in ordered_reviews()[:limit]) + "</div>"
-    tp = [r for r in REVIEWS if r.get("source") == "trustpilot"]
-    dc = [r for r in REVIEWS if r.get("source") != "trustpilot"]
+    tp, dc = TRUSTPILOT, featured_vouches()
     rows = [mix(tp[0::2], dc[0::2]), mix(tp[1::2], dc[1::2])]
     out = ['<div class="review-rows">']
     for i, row in enumerate(rows):
@@ -294,15 +309,21 @@ def render_reviews(limit=None):
     return "".join(out)
 
 
+def render_all_reviews():
+    """Every Trustpilot review, then every Discord vouch, newest first."""
+    return '<div class="reviews reviews-all">' + "".join(review_card(r) for r in TRUSTPILOT + VOUCHES) + "</div>"
+
+
 def tp_summary():
-    tp = [r for r in REVIEWS if r.get("source") == "trustpilot"]
+    tp = TRUSTPILOT
     if not tp:
         return ""
     n = len(tp)
     avg = sum(int(r.get("stars", 5)) for r in tp) / n
     words = f"{n} five-star review{'s' if n != 1 else ''}" if avg == 5 else f"Rated {avg:.1f}/5 from {n} review{'s' if n != 1 else ''}"
     return (f'<a class="tp-summary" href="{esc(CONFIG["trustpilot"])}" rel="noopener">{star_tiles(round(avg), " tp-stars-lg")}'
-            f'<span><strong>{words}</strong> on <span class="tp-word">&#9733; Trustpilot</span></span></a>')
+            f'<span><strong>{words}</strong> on <span class="tp-word">&#9733; Trustpilot</span>'
+            f'{f" &middot; <strong>{len(VOUCHES)} vouches</strong> on Discord" if VOUCHES else ""}</span></a>')
 
 
 def faq_schema(keys):
@@ -327,6 +348,10 @@ def fill_simple(text):
         "{{since}}": esc(CONFIG["selling_since"]),
         "{{trustpilot}}": esc(CONFIG["trustpilot"]),
         "{{tp_summary}}": tp_summary(),
+        "{{all_reviews}}": render_all_reviews(),
+        "{{review_total}}": f"{len(TRUSTPILOT) + len(VOUCHES):,}",
+        "{{vouch_count}}": f"{len(VOUCHES):,}",
+        "{{tp_count}}": str(len(TRUSTPILOT)),
     }
     for token, value in simple.items():
         text = text.replace(token, value)

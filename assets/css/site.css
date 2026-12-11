@@ -209,6 +209,9 @@ tr.is-sold td { opacity: .55; }
 .tp-star.off { background: #3a4640; }
 .tp-stars-lg .tp-star { width: 24px; height: 24px; font-size: 17px; }
 
+.reviews-all { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); align-items: start; }
+.center { text-align: center; }
+
 /* Homepage reviews: two slow scrolling rows */
 .reviews-head { text-align: center; }
 .tp-summary { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center; color: var(--text); text-decoration: none; margin-top: 4px; }
