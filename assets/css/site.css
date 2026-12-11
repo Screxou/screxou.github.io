@@ -227,15 +227,7 @@ tr.is-sold td { opacity: .55; }
 .rv-track .review { width: 300px; margin: 0 16px 0 0; flex: none; }
 .rv-track .review blockquote { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 @keyframes rv-scroll { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) {
-  /* Computers with animations turned off: a still, centred grid of the first cards instead of moving rows. */
-  .review-rows { width: min(100% - 40px, var(--max)); margin: 28px auto 22px; overflow: visible; -webkit-mask-image: none; mask-image: none; }
-  .rv-row { overflow: visible; }
-  .rv-track { animation: none; width: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-  .rv-track .review { width: auto; margin: 0; }
-  .rv-track .review[aria-hidden="true"], .rv-track .review:nth-child(n+4) { display: none; }
-}
-@media (max-width: 600px) and (prefers-reduced-motion: no-preference) { .rv-track .review { width: 250px; } }
+@media (max-width: 600px) { .rv-track .review { width: 250px; } }
 
 
 /* Footer */
