@@ -433,9 +433,13 @@ td.actions .btn + .btn { margin-left: 6px; }
 .mc-close:hover { background: rgba(0, 0, 0, .7); }
 .mc-dialog .mc-buy { display: block; text-align: center; }
 
-@media (max-width: 1180px) {
-  .header-row { flex-wrap: wrap; gap: 8px 16px; padding: 10px 0; }
-  .main-nav { order: 3; flex-basis: 100%; margin: 0 -10px; }
+/* Menu centred in the header, logo left, Discord button right. Phones: menu on its own centred row. */
+.header-row { display: grid; grid-template-columns: 1fr auto 1fr; }
+.main-nav { flex: none; justify-content: center; }
+.header-cta { justify-self: end; }
+@media (max-width: 600px) {
+  .header-row { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 10px 0; }
+  .main-nav { order: 3; flex-basis: 100%; }
   .header-cta { margin-left: auto; }
 }
 
