@@ -34,13 +34,15 @@ PAGES = [
     {
         "path": "",
         "src": "home.html",
+        "nav": "Home",
         "title": "Buy Minecraft Usernames, Minecon Capes & Fresh Accounts | Iguana Alts",
         "desc": "Buy OG Minecraft usernames (3 character, 3 letter, 4 letter and clean names), Minecon cape accounts and cheap fresh Minecraft accounts. 1,300+ accounts sold.",
     },
     {
         "path": "fresh-minecraft-accounts/",
         "src": "fresh.html",
-        "nav": "Fresh Accounts",
+        "section": "products/",
+        "parent": ("Products", "products/"),
         "crumb": "Fresh Minecraft Accounts",
         "title": "Fresh Minecraft Accounts for Sale | Cheap Java Accounts | Iguana Alts",
         "desc": "Cheap fresh Minecraft Java accounts: never played, no username set, full access. A low-cost way to get Minecraft. Order through our Discord.",
@@ -48,7 +50,8 @@ PAGES = [
     {
         "path": "3-character-minecraft-usernames/",
         "src": "three-char.html",
-        "nav": "3 Char / 3 Letter",
+        "section": "products/",
+        "parent": ("Products", "products/"),
         "crumb": "3 Character & 3 Letter Minecraft Usernames",
         "title": "3 Character & 3 Letter Minecraft Usernames for Sale | Iguana Alts",
         "desc": "Buy 3 character and 3 letter Minecraft usernames, the shortest names Minecraft allows. Letter-only names and names with numbers or underscores, with full access.",
@@ -56,7 +59,8 @@ PAGES = [
     {
         "path": "4-letter-minecraft-usernames/",
         "src": "four.html",
-        "nav": "4 Letter",
+        "section": "products/",
+        "parent": ("Products", "products/"),
         "crumb": "4 Letter Minecraft Usernames",
         "title": "4 Letter Minecraft Usernames for Sale (4 Character Names) | Iguana Alts",
         "desc": "Buy 4 letter and 4 character Minecraft usernames: short names at lower prices than 3 letter names, including real words. See current stock and buy on Discord.",
@@ -64,7 +68,8 @@ PAGES = [
     {
         "path": "clean-minecraft-usernames/",
         "src": "clean.html",
-        "nav": "Clean Names",
+        "section": "products/",
+        "parent": ("Products", "products/"),
         "crumb": "OG & Clean Minecraft Usernames",
         "title": "OG Minecraft Usernames for Sale | Clean & Semi-OG Names | Iguana Alts",
         "desc": "OG Minecraft usernames for sale: real-word and clean names with no numbers or underscores. See current stock and prices, and buy through our Discord.",
@@ -72,7 +77,8 @@ PAGES = [
     {
         "path": "minecon-capes/",
         "src": "minecon.html",
-        "nav": "Minecon Capes",
+        "section": "products/",
+        "parent": ("Products", "products/"),
         "crumb": "Minecon Capes for Sale",
         "title": "Minecon Capes for Sale | Minecon 2011 to 2016 Cape Accounts | Iguana Alts",
         "desc": "Minecraft accounts with Minecon capes for sale: 2011, 2012, 2013, 2015 and 2016. Which capes exist, how rare they are, and the cape accounts we have in stock.",
@@ -80,7 +86,8 @@ PAGES = [
     {
         "path": "minecraft-capes/",
         "src": "capes.html",
-        "nav": "Other Capes",
+        "section": "products/",
+        "parent": ("Products", "products/"),
         "crumb": "Minecraft Cape Codes",
         "title": "Minecraft Cape Codes for Sale | Redeem on Your Own Account | Iguana Alts",
         "desc": "Minecraft cape codes you redeem on your own account. See each cape on a 3D player and buy through our Discord.",
@@ -107,6 +114,14 @@ PAGES = [
         "parent": ("Guides", "guides/"),
         "title": "Minecon Capes List: Every MINECON Cape (2011 to 2016) and How Rare Each One Is",
         "desc": "A list of every Minecon cape from 2011 to 2016: where each event was held, what the cape shows, how it was given out and why none can be earned today.",
+    },
+    {
+        "path": "products/",
+        "src": "products.html",
+        "nav": "Products",
+        "crumb": "Products",
+        "title": "Minecraft Usernames, Capes & Accounts for Sale | Iguana Alts",
+        "desc": "Everything Iguana Alts sells: 3 character, 4 letter and clean Minecraft usernames, Minecon cape accounts, cape codes and fresh Minecraft accounts.",
     },
     {
         "path": "reviews/",
@@ -400,7 +415,8 @@ def nav_html(current):
     for page in PAGES:
         if "nav" not in page:
             continue
-        active = page["path"] == current or (page["path"] == "guides/" and current.startswith("guides/"))
+        here = next((p for p in PAGES if p["path"] == current), {})
+        active = page["path"] == current or here.get("section") == page["path"] or (page["path"] == "guides/" and current.startswith("guides/"))
         attr = ' aria-current="page"' if active else ""
         links.append(f'<a href="/{page["path"]}"{attr}>{esc(page["nav"])}</a>')
     return "\n        ".join(links)
@@ -522,6 +538,7 @@ def layout(page, body, schemas):
 
 def build_page(page):
     raw = (SRC / "pages" / page["src"]).read_text(encoding="utf-8")
+    raw = raw.replace("{{product_cards}}", (SRC / "partials" / "product-cards.html").read_text(encoding="utf-8").rstrip())
     body = fill_tokens(raw)
     crumbs, crumb_schema = breadcrumb(page)
     if crumbs:
