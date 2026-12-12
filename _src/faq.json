@@ -142,5 +142,31 @@
       "How do I buy one?",
       "Join <a href=\"{{discord}}\" rel=\"noopener\">our Discord server</a> and open a ticket. You can pay with {{payments}}, and you receive the account in the ticket."
     ]
+  ],
+  "lite": [
+    [
+      "Is the name guaranteed?",
+      "No. Other people go for the same names, and the fastest one gets it. Names marked ⚠️ are wanted by lots of people, so they're much harder to get. If we don't get your name, every coin you spent on it goes back to your balance."
+    ],
+    [
+      "Do you need my Microsoft password?",
+      "No. Fast mode doesn't use your account at all. For slow mode you sign in on Microsoft's own page with a code the bot gives you, so we never see your password. Only enter a code you asked for yourself. You can remove your account from the bot at any time."
+    ],
+    [
+      "Which account can I use for slow mode?",
+      "One that owns Minecraft Java Edition and hasn't changed its name in the last 30 days. The new name replaces the one the account has now."
+    ],
+    [
+      "What happens if I'm outbid?",
+      "The bot messages you, and the coins you bid go straight back to your balance. You can bid again without paying the queue fee twice, or leave the queue and get the fee back too."
+    ],
+    [
+      "Can I try for a name that isn't on the list?",
+      "Yes, if you know when it will be free. Add it under My queue as a custom name with its start and end time. Custom names have no bidding. The fee depends on the mode and how long the time window is."
+    ],
+    [
+      "Is Iguana Lite the same as buying a name from Iguana Alts?",
+      "No. The names <a href=\"/products/\">in our shop</a> are already claimed, so you buy the account and have it right away. Iguana Lite goes after names that are about to become free. It also has its own Discord server."
+    ]
   ]
 }

@@ -124,6 +124,15 @@ PAGES = [
         "desc": "Everything Iguana Alts sells: 3 character, 4 letter and clean Minecraft usernames, Minecon cape accounts, cape codes and fresh Minecraft accounts.",
     },
     {
+        "path": "iguana-lite/",
+        "src": "lite.html",
+        "nav": "Iguana Lite",
+        "invite": CONFIG["lite"]["invite"],  # it has its own Discord server
+        "crumb": "Iguana Lite",
+        "title": "Iguana Lite | Minecraft Name Sniper Bot on Discord",
+        "desc": "Iguana Lite is a Discord bot that goes for Minecraft names the moment they become free. Pick a name about to drop, queue it, and get your coins back if we miss it.",
+    },
+    {
         "path": "reviews/",
         "src": "reviews.html",
         "nav": "Reviews",
@@ -353,6 +362,24 @@ def faq_schema(keys):
     return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": entities}
 
 
+def lite_tokens():
+    """Iguana Lite prices and invite, from config.json "lite"."""
+    c = CONFIG["lite"]
+    usd = lambda coins: f"${coins * c['coin_price_usd']:,.2f}"
+    return {
+        "{{lite_invite}}": esc(c["invite"]),
+        "{{lite_coin}}": usd(1),
+        "{{lite_slow_fee}}": str(c["slow_fee"]),
+        "{{lite_fast_fee}}": str(c["fast_fee"]),
+        "{{lite_slow_fee_usd}}": usd(c["slow_fee"]),
+        "{{lite_fast_fee_usd}}": usd(c["fast_fee"]),
+        "{{lite_slow_bid}}": str(c["slow_min_bid"]),
+        "{{lite_fast_bid}}": str(c["fast_min_bid"]),
+        "{{lite_paypal}}": str(c["paypal_fee_pct"]),
+        "{{lite_close}}": str(c["bid_close_min"]),
+    }
+
+
 def fill_simple(text):
     simple = {
         "{{discord}}": esc(CONFIG["discord_invite"]),
@@ -367,6 +394,7 @@ def fill_simple(text):
         "{{review_total}}": f"{len(TRUSTPILOT) + len(VOUCHES):,}",
         "{{vouch_count}}": f"{len(VOUCHES):,}",
         "{{tp_count}}": str(len(TRUSTPILOT)),
+        **lite_tokens(),
     }
     for token, value in simple.items():
         text = text.replace(token, value)
@@ -524,7 +552,7 @@ def layout(page, body, schemas):
       <nav class="main-nav" aria-label="Main">
         {nav_html(page['path'])}
       </nav>
-      <a class="btn btn-sm header-cta" href="{esc(CONFIG['discord_invite'])}" rel="noopener">Join Discord</a>
+      <a class="btn btn-sm header-cta" href="{esc(page.get('invite') or CONFIG['discord_invite'])}" rel="noopener">Join Discord</a>
     </div>
   </header>
   <main>

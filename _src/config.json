@@ -14,5 +14,16 @@
   "selling_since": "2022",
   "trustpilot": "https://www.trustpilot.com/review/iguanaalts.com",
   "vouch_channel_id": "1156216733770715239",
-  "vouch_hide": []
+  "vouch_hide": [],
+  "lite": {
+    "_note": "Iguana Lite page. Coins and prices must match the bot's settings (admin panel > Settings).",
+    "invite": "https://discord.gg/C3p2MT7mDN",
+    "coin_price_usd": 0.3,
+    "slow_fee": 10,
+    "fast_fee": 100,
+    "slow_min_bid": 5,
+    "fast_min_bid": 10,
+    "paypal_fee_pct": 20,
+    "bid_close_min": 10
+  }
 }

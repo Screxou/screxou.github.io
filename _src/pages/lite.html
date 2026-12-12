@@ -1,0 +1,108 @@
+    <section class="hero hero-lite">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          {{breadcrumb}}
+          <h1>Iguana Lite: Minecraft Name Sniper</h1>
+          <p class="lead">The name you want is taken. But maybe not for long. Iguana Lite goes for it the moment it's free.</p>
+          <p class="btn-row">
+            <a class="btn" href="{{lite_invite}}" rel="noopener">Join the Iguana Lite Discord</a>
+            <a class="btn btn-ghost" href="#how">How it works</a>
+          </p>
+        </div>
+        <div class="lite-drop">
+          <span class="nametag" data-pixel-text="5">YourName</span>
+          <p class="lite-drop-state"><span>Taken...</span> for now.</p>
+          <div class="lite-line" aria-hidden="true"><i></i></div>
+          <div class="lite-line-labels"><span>Owner changes name</span><span>Day 37: free again</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container">
+        <h2>What it does</h2>
+        <p class="lite-intro">When a player changes their name, the old one becomes free again about 37 days later. That's called a drop, and the fastest person gets it. Iguana Lite is a Discord bot that does the racing for you. It finds names that are about to drop, and you pick the one you want.</p>
+
+        <div class="lite-modes">
+          <div class="lite-mode">
+            <div class="lite-mode-top"><h3>Slow mode</h3><span class="coin">{{lite_slow_fee}} coins</span></div>
+            <p class="pill">Lower cost</p>
+            <ul class="lite-ticks">
+              <li>We watch the name</li>
+              <li>We claim it the moment it's free</li>
+              <li>It goes on your own Minecraft account</li>
+            </ul>
+            <p class="small muted">{{lite_slow_fee_usd}} to queue. Bids start at {{lite_slow_bid}} coins.</p>
+          </div>
+          <div class="lite-mode lite-mode-fast">
+            <div class="lite-mode-top"><h3>Fast mode</h3><span class="coin">{{lite_fast_fee}} coins</span></div>
+            <p class="pill">Costs more</p>
+            <ul class="lite-ticks">
+              <li>Our own accounts do the racing</li>
+              <li>They start as soon as the name could drop, without waiting to see it free</li>
+              <li>We hand you the account that gets it</li>
+            </ul>
+            <p class="small muted">{{lite_fast_fee_usd}} to queue. Bids start at {{lite_fast_bid}} coins. Not available for every name.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="how">
+      <div class="container lite-how">
+        <div>
+          <h2>How it works</h2>
+          <ol class="steps">
+            <li><strong>Find a name</strong>Join the Discord, type <code>/panel</code> and press Available names. You'll see names about to drop, with a countdown for each.</li>
+            <li><strong>Get coins</strong>Press Buy coins and open a ticket. One coin is {{lite_coin}}. Pay with PayPal (+{{lite_paypal}}%), crypto or a gift card.</li>
+            <li><strong>Queue it, slow or fast</strong>Pick your name, choose a mode and choose your capital letters.</li>
+            <li><strong>Slow mode: add your account</strong>Sign in on Microsoft's own page, so the name can go on your account. Using fast mode? Skip this step.</li>
+            <li><strong>Watch for outbids</strong>Every name is an auction until {{lite_close}} minutes before the drop. If someone outbids you, the bot messages you and your bid comes back.</li>
+          </ol>
+        </div>
+        <figure class="lite-panel">
+          <div class="lite-embed">
+            <strong>Iguana Lite | Control Panel</strong>
+            <dl>
+              <div><dt>Balance</dt><dd>25 coins</dd></div>
+              <div><dt>Accounts</dt><dd>1</dd></div>
+              <div><dt>In queue</dt><dd>1</dd></div>
+            </dl>
+            <div class="lite-btns" aria-hidden="true">
+              <span>Accounts</span><span>Live auctions</span><span class="g">Available names</span><span class="b">My queue</span><span class="g">Buy coins</span><span>Leaderboard</span><span class="b">Stats</span>
+            </div>
+          </div>
+          <figcaption class="small muted">An example of your panel in Discord. Only you can see yours.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container">
+        <h2>After the drop</h2>
+        <p class="muted">You don't have to do anything. The bot goes for the name and messages you the result.</p>
+        <div class="cards">
+          <div class="card"><h3>Won in slow mode</h3><p>The name is already on your account, with an Iguana skin you can change any time.</p></div>
+          <div class="card"><h3>Won in fast mode</h3><p>Our team gets in touch and hands the account over to you.</p></div>
+          <div class="card"><h3>Missed it</h3><p>Every coin you spent on that name goes back to your balance.</p></div>
+        </div>
+        <p class="lite-promise">No name is ever guaranteed, but <strong>you only spend coins on names we get you.</strong></p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container narrow">
+        <h2>Questions</h2>
+        {{faq:lite}}
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2>See what's dropping next</h2>
+          <p>Join the Iguana Lite Discord and type /panel.</p>
+        </div>
+        <a class="btn" href="{{lite_invite}}" rel="noopener">Join the Iguana Lite Discord</a>
+      </div>
+    </div>
