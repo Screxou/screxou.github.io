@@ -15,8 +15,8 @@
   "trustpilot": "https://www.trustpilot.com/review/iguanaalts.com",
   "vouch_channel_id": "1156216733770715239",
   "vouch_hide": [],
-  "lite": {
-    "_note": "Iguana Lite page. Coins and prices must match the bot's settings (admin panel > Settings).",
+  "plus": {
+    "_note": "Iguana+ page. Coins and prices must match the bot's settings (admin panel > Settings).",
     "invite": "https://discord.gg/C3p2MT7mDN",
     "coin_price_usd": 0.3,
     "slow_fee": 10,

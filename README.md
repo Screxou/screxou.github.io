@@ -83,8 +83,8 @@ Then open http://localhost:8080.
 2. **www:** at your domain registrar, add a `CNAME` record: `www` → `<your-github-username>.github.io`.
 3. **Google Search Console:** add `iguanaalts.com` at https://search.google.com/search-console, verify it (DNS TXT record), go to Sitemaps and submit `sitemap.xml`, then use URL Inspection → Request indexing on the homepage and each product page.
 
-## Iguana Lite page
+## Iguana+ page
 
-The page is `_src/pages/lite.html`; its questions are under `lite` in `_src/faq.json`. The Discord invite, coin
-price, queue fees and minimum bids are in `_src/config.json` under `lite`. They are not read from the bot, so if
+The page is `_src/pages/plus.html`; its questions are under `plus` in `_src/faq.json`. The Discord invite, coin
+price, queue fees and minimum bids are in `_src/config.json` under `plus`. They are not read from the bot, so if
 you change them in the bot's admin panel, change them there too and run `python build.py`.

@@ -143,7 +143,7 @@
       "Join <a href=\"{{discord}}\" rel=\"noopener\">our Discord server</a> and open a ticket. You can pay with {{payments}}, and you receive the account in the ticket."
     ]
   ],
-  "lite": [
+  "plus": [
     [
       "Is the name guaranteed?",
       "No. Other people go for the same names, and the fastest one gets it. Names marked ⚠️ are wanted by lots of people, so they're much harder to get. If we don't get your name, every coin you spent on it goes back to your balance."
@@ -165,8 +165,8 @@
       "Yes, if you know when it will be free. Add it under My queue as a custom name with its start and end time. Custom names have no bidding. The fee depends on the mode and how long the time window is."
     ],
     [
-      "Is Iguana Lite the same as buying a name from Iguana Alts?",
-      "No. The names <a href=\"/products/\">in our shop</a> are already claimed, so you buy the account and have it right away. Iguana Lite goes after names that are about to become free. It also has its own Discord server."
+      "Is Iguana+ the same as buying a name from Iguana Alts?",
+      "No. The names <a href=\"/products/\">in our shop</a> are already claimed, so you buy the account and have it right away. Iguana+ goes after names that are about to become free. It also has its own Discord server."
     ]
   ]
 }

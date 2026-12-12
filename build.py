@@ -124,13 +124,13 @@ PAGES = [
         "desc": "Everything Iguana Alts sells: 3 character, 4 letter and clean Minecraft usernames, Minecon cape accounts, cape codes and fresh Minecraft accounts.",
     },
     {
-        "path": "iguana-lite/",
-        "src": "lite.html",
-        "nav": "Iguana Lite",
-        "invite": CONFIG["lite"]["invite"],  # it has its own Discord server
-        "crumb": "Iguana Lite",
-        "title": "Iguana Lite | Minecraft Name Sniper Bot on Discord",
-        "desc": "Iguana Lite is a Discord bot that goes for Minecraft names the moment they become free. Pick a name about to drop, queue it, and get your coins back if we miss it.",
+        "path": "iguana-plus/",
+        "src": "plus.html",
+        "nav": "Buy the sniper",
+        "invite": CONFIG["plus"]["invite"],  # it has its own Discord server
+        "crumb": "Iguana+",
+        "title": "Iguana+ | Minecraft Name Sniper Bot on Discord",
+        "desc": "Iguana+ is a Discord bot that goes for Minecraft names the moment they become free. Pick a name about to drop, queue it, and get your coins back if we miss it.",
     },
     {
         "path": "reviews/",
@@ -362,21 +362,21 @@ def faq_schema(keys):
     return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": entities}
 
 
-def lite_tokens():
-    """Iguana Lite prices and invite, from config.json "lite"."""
-    c = CONFIG["lite"]
+def plus_tokens():
+    """Iguana+ prices and invite, from config.json "plus"."""
+    c = CONFIG["plus"]
     usd = lambda coins: f"${coins * c['coin_price_usd']:,.2f}"
     return {
-        "{{lite_invite}}": esc(c["invite"]),
-        "{{lite_coin}}": usd(1),
-        "{{lite_slow_fee}}": str(c["slow_fee"]),
-        "{{lite_fast_fee}}": str(c["fast_fee"]),
-        "{{lite_slow_fee_usd}}": usd(c["slow_fee"]),
-        "{{lite_fast_fee_usd}}": usd(c["fast_fee"]),
-        "{{lite_slow_bid}}": str(c["slow_min_bid"]),
-        "{{lite_fast_bid}}": str(c["fast_min_bid"]),
-        "{{lite_paypal}}": str(c["paypal_fee_pct"]),
-        "{{lite_close}}": str(c["bid_close_min"]),
+        "{{plus_invite}}": esc(c["invite"]),
+        "{{plus_coin}}": usd(1),
+        "{{plus_slow_fee}}": str(c["slow_fee"]),
+        "{{plus_fast_fee}}": str(c["fast_fee"]),
+        "{{plus_slow_fee_usd}}": usd(c["slow_fee"]),
+        "{{plus_fast_fee_usd}}": usd(c["fast_fee"]),
+        "{{plus_slow_bid}}": str(c["slow_min_bid"]),
+        "{{plus_fast_bid}}": str(c["fast_min_bid"]),
+        "{{plus_paypal}}": str(c["paypal_fee_pct"]),
+        "{{plus_close}}": str(c["bid_close_min"]),
     }
 
 
@@ -394,7 +394,7 @@ def fill_simple(text):
         "{{review_total}}": f"{len(TRUSTPILOT) + len(VOUCHES):,}",
         "{{vouch_count}}": f"{len(VOUCHES):,}",
         "{{tp_count}}": str(len(TRUSTPILOT)),
-        **lite_tokens(),
+        **plus_tokens(),
     }
     for token, value in simple.items():
         text = text.replace(token, value)
@@ -624,8 +624,30 @@ def build_sitemap(paths):
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {url('sitemap.xml')}\n", encoding="utf-8")
 
 
+# Old address -> new address, so links people already have keep working.
+REDIRECTS = {"iguana-lite/": "iguana-plus/"}
+
+
+def build_redirects():
+    for old, new in REDIRECTS.items():
+        out = ROOT / old
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "index.html").write_text(f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>This page has moved | {esc(CONFIG['site_name'])}</title>
+  <link rel="canonical" href="{url(new)}">
+  <meta http-equiv="refresh" content="0; url=/{new}">
+</head>
+<body><p>This page has moved to <a href="/{new}">{url(new)}</a>.</p></body>
+</html>
+""", encoding="utf-8")
+
+
 def main():
     built = [build_page(p) for p in PAGES]
+    build_redirects()
     build_404()
     build_sitemap(built)
     print(f"Built {len(built)} pages + 404.html, sitemap.xml, robots.txt")
