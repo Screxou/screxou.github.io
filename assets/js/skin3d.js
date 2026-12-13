@@ -177,7 +177,7 @@
   };
 
   /* Draw text in the nametag font. s = screen pixels per font pixel. */
-  function pixelText(text, s) {
+  function pixelText(text, s, color) {
     var glyphs = [], width = 0, rows = 7;
     for (var k = 0; k < text.length; k++) {
       var g = GLYPHS[text[k]];
@@ -191,7 +191,7 @@
     c.width = Math.max(1, width) * s;
     c.height = (rows + 1) * s;
     var ctx = c.getContext("2d");
-    [["#3f3f3f", 1], ["#ffffff", 0]].forEach(function (pass) {
+    [["#3f3f3f", 1], [color || "#ffffff", 0]].forEach(function (pass) {
       ctx.fillStyle = pass[0];
       var x0 = 0;
       glyphs.forEach(function (g) {
@@ -381,7 +381,7 @@
       var text = node.textContent.trim();
       node.setAttribute("aria-label", text);
       node.textContent = "";
-      node.appendChild(pixelText(text, +node.dataset.pixelText || 4));
+      node.appendChild(pixelText(text, +node.dataset.pixelText || 4, node.dataset.pixelColor));
       node.classList.add("is-drawn");
     });
     document.querySelectorAll(".mc-viewer[data-scale]").forEach(function (host) {

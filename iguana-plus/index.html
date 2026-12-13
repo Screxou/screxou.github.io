@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Iguana+ | Minecraft Name Sniper Bot on Discord</title>
-  <meta name="description" content="Want a Minecraft name that&#x27;s taken? Iguana+ tries to grab it the moment it becomes free. From $3, and you get the full amount back on your balance if we miss it.">
+  <meta name="description" content="Want a Minecraft name that&#x27;s taken? Iguana+ tries to grab it the moment it becomes free. $3 per name, and you get the full amount back on your balance if we miss it.">
   <link rel="canonical" href="https://iguanaalts.com/iguana-plus/">
   <meta name="robots" content="index, follow">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Iguana Alts">
   <meta property="og:title" content="Iguana+ | Minecraft Name Sniper Bot on Discord">
-  <meta property="og:description" content="Want a Minecraft name that&#x27;s taken? Iguana+ tries to grab it the moment it becomes free. From $3, and you get the full amount back on your balance if we miss it.">
+  <meta property="og:description" content="Want a Minecraft name that&#x27;s taken? Iguana+ tries to grab it the moment it becomes free. $3 per name, and you get the full amount back on your balance if we miss it.">
   <meta property="og:url" content="https://iguanaalts.com/iguana-plus/">
   <meta property="og:image" content="https://iguanaalts.com/assets/images/og-banner.png">
   <meta property="og:image:width" content="1200">
@@ -24,11 +24,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Pixelify+Sans:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/site.css?v=bddb8c96">
-  <script src="/assets/js/skin3d.js?v=a28fe8b9" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=820c69f3">
+  <script src="/assets/js/skin3d.js?v=f90a7c0c" defer></script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9024260699949231" crossorigin="anonymous"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://iguanaalts.com/"}, {"@type": "ListItem", "position": 2, "name": "Iguana+", "item": "https://iguanaalts.com/iguana-plus/"}]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will I definitely get the name?", "acceptedAnswer": {"@type": "Answer", "text": "No. Other people try for the same names, and the fastest one gets it. Names marked ⚠️ in the list are the hardest. If we miss it, you get the full amount back on your Iguana+ balance."}}, {"@type": "Question", "name": "What if someone bids more than me?", "acceptedAnswer": {"@type": "Answer", "text": "The bot messages you and your bid comes straight back. You can bid again, or leave and get the rest back too. Bidding ends 10 minutes before the name becomes free."}}, {"@type": "Question", "name": "Do you need my password?", "acceptedAnswer": {"@type": "Answer", "text": "No. For slow, you sign in on Microsoft's own page, so we never see it. Only enter a code you asked for yourself. For fast, we don't need your account at all."}}, {"@type": "Question", "name": "Which account can I use for slow?", "acceptedAnswer": {"@type": "Answer", "text": "Any Minecraft Java account that hasn't changed its name in the last 30 days. The new name replaces the old one."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will I definitely get the name?", "acceptedAnswer": {"@type": "Answer", "text": "No. Other people try for the same names, and the fastest one gets it. Names marked ⚠️ in the list are the hardest. If we miss it, you get the full amount back on your Iguana+ balance."}}, {"@type": "Question", "name": "How do I pay?", "acceptedAnswer": {"@type": "Answer", "text": "Inside our Discord. Type /panel and add money to your balance with PayPal (+20%), crypto or a gift card."}}, {"@type": "Question", "name": "What if someone bids more than me?", "acceptedAnswer": {"@type": "Answer", "text": "The bot messages you and your bid comes straight back. You can bid again, or leave and get the rest back too. Bidding ends 10 minutes before the name becomes free."}}, {"@type": "Question", "name": "Do you need my password?", "acceptedAnswer": {"@type": "Answer", "text": "No. You sign in on Microsoft's own page, so we never see it. Only enter a code you asked for yourself."}}, {"@type": "Question", "name": "Which account can I use?", "acceptedAnswer": {"@type": "Answer", "text": "Any Minecraft Java account that hasn't changed its name in the last 30 days. The new name replaces the old one."}}]}</script>
 </head>
 <body>
   <header class="site-header">
@@ -50,16 +50,47 @@
         <div class="hero-copy">
           <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <span aria-current="page">Iguana+</span></nav>
           <h1>Iguana+: Minecraft Name Sniper</h1>
-          <p class="lead">The name you want is taken? When its owner changes it, it becomes free again about 37 days later. We try to grab it for you.</p>
+          <p class="lead">Trying to grab a cool name? Add the name you want or pick one from the dropping list and we will grab it for you.</p>
           <p class="btn-row">
             <a class="btn" href="https://discord.gg/C3p2MT7mDN" rel="noopener">Get started on Discord</a>
           </p>
         </div>
-        <div class="plus-drop">
-          <span class="nametag" data-pixel-text="5">YourName</span>
-          <p class="plus-drop-state"><span>Taken...</span> for now.</p>
-          <div class="plus-line" aria-hidden="true"><i></i></div>
-          <div class="plus-line-labels"><span>Owner changes name</span><span>Day 37: free again</span></div>
+        <div class="snipes">
+          <ul class="snipe-stack">
+            <li class="snipe-slot" tabindex="0" style="--i:0;--tint:#b46eff">
+              <div class="snipe">
+                <p class="snipe-top"><img src="/assets/images/logo-white.png" alt="" width="22" height="22">Claimed 7 Nov 2026</p>
+                <img class="snipe-skin" src="/assets/images/mc/steve.png" alt="" width="124" height="137">
+                <p class="snipe-name" data-pixel-text="5" data-pixel-color="#b46eff">Skay</p>
+                <p class="snipe-note">214 searches</p>
+              </div>
+            </li>
+            <li class="snipe-slot" tabindex="0" style="--i:1;--tint:#ffaa40">
+              <div class="snipe">
+                <p class="snipe-top"><img src="/assets/images/logo-white.png" alt="" width="22" height="22">Claimed 21 Jun 2026</p>
+                <img class="snipe-skin" src="/assets/images/mc/steve.png" alt="" width="124" height="137">
+                <p class="snipe-name" data-pixel-text="5" data-pixel-color="#ffaa40">Ruffle</p>
+                <p class="snipe-note">A real word</p>
+              </div>
+            </li>
+            <li class="snipe-slot" tabindex="0" style="--i:2;--tint:#58ffa0">
+              <div class="snipe">
+                <p class="snipe-top"><img src="/assets/images/logo-white.png" alt="" width="22" height="22">Claimed 14 Jun 2026</p>
+                <img class="snipe-skin" src="/assets/images/mc/steve.png" alt="" width="124" height="137">
+                <p class="snipe-name" data-pixel-text="5" data-pixel-color="#58ffa0">7711</p>
+                <p class="snipe-note">4 digits</p>
+              </div>
+            </li>
+            <li class="snipe-slot" tabindex="0" style="--i:3;--tint:#ff6b6b">
+              <div class="snipe">
+                <p class="snipe-top"><img src="/assets/images/logo-white.png" alt="" width="22" height="22">Claimed 1 Nov 2026</p>
+                <img class="snipe-skin" src="/assets/images/mc/steve.png" alt="" width="124" height="137">
+                <p class="snipe-name" data-pixel-text="5" data-pixel-color="#ff6b6b">reve</p>
+                <p class="snipe-note">4 letters</p>
+              </div>
+            </li>
+          </ul>
+          <p class="small muted">Names we've already grabbed</p>
         </div>
       </div>
     </section>
@@ -67,40 +98,28 @@
     <section class="block">
       <div class="container">
         <h2>How it works</h2>
-        <div class="plus-steps">
-          <div><b>1</b><h3>Pick a name</h3><p>Join our Discord and type <code>/panel</code>. You'll see a list of names that are about to become free.</p></div>
-          <div><b>2</b><h3>Pay to go for it</h3><p>Choose slow or fast. Pay with PayPal (+20%), crypto or a gift card.</p></div>
-          <div><b>3</b><h3>We try to grab it</h3><p>You don't have to do anything. The bot messages you when it's done.</p></div>
-        </div>
+        <ol class="plus-steps">
+          <li><b>1</b>Choose a name</li>
+          <li><b>2</b>Queue it</li>
+          <li><b>3</b>Wait for the result</li>
+        </ol>
       </div>
     </section>
 
     <section class="block">
       <div class="container">
-        <h2>Prices</h2>
-        <div class="plus-modes">
-          <div class="plus-mode">
-            <h3>Slow</h3>
-            <p class="plus-price"><small>from</small> $3</p>
-            <ul class="plus-ticks">
-              <li>The name goes on your own account</li>
-              <li>We grab it once we see it's free</li>
-            </ul>
-          </div>
-          <div class="plus-mode plus-mode-fast">
-            <h3>Fast</h3>
-            <p class="plus-price"><small>from</small> $30</p>
-            <ul class="plus-ticks">
-              <li>We give you an account with the name on it</li>
-              <li>We start trying before it shows as free</li>
-            </ul>
-          </div>
+        <h2 class="plus-center">Price</h2>
+        <div class="plus-mode">
+          <p class="plus-price">$3 <small>per name</small></p>
+          <ul class="plus-ticks">
+            <li>No downloads required</li>
+            <li>Name goes into your account</li>
+            <li>Better timing than NameMC</li>
+            <li>Higher success rate than regular snipers</li>
+            <li>24/7 active</li>
+          </ul>
         </div>
-        <div class="plus-promise">
-          <p><strong>Didn't get the name? You get the full amount back on your Iguana+ balance.</strong></p>
-          <p class="muted">If someone else wants the same name, the highest bid gets it. Bids start at $1.50 for slow and $3 for fast.</p>
-          <p class="small muted">Discord shows your balance in coins. One coin is $0.30.</p>
-        </div>
+        <p class="plus-promise"><strong>Didn't get the name? You get the full amount back on your Iguana+ balance.</strong></p>
       </div>
     </section>
 
@@ -109,9 +128,10 @@
         <h2>Questions</h2>
         <div class="faq">
 <details><summary>Will I definitely get the name?</summary><p>No. Other people try for the same names, and the fastest one gets it. Names marked ⚠️ in the list are the hardest. If we miss it, you get the full amount back on your Iguana+ balance.</p></details>
+<details><summary>How do I pay?</summary><p>Inside our Discord. Type /panel and add money to your balance with PayPal (+20%), crypto or a gift card.</p></details>
 <details><summary>What if someone bids more than me?</summary><p>The bot messages you and your bid comes straight back. You can bid again, or leave and get the rest back too. Bidding ends 10 minutes before the name becomes free.</p></details>
-<details><summary>Do you need my password?</summary><p>No. For slow, you sign in on Microsoft's own page, so we never see it. Only enter a code you asked for yourself. For fast, we don't need your account at all.</p></details>
-<details><summary>Which account can I use for slow?</summary><p>Any Minecraft Java account that hasn't changed its name in the last 30 days. The new name replaces the old one.</p></details>
+<details><summary>Do you need my password?</summary><p>No. You sign in on Microsoft's own page, so we never see it. Only enter a code you asked for yourself.</p></details>
+<details><summary>Which account can I use?</summary><p>Any Minecraft Java account that hasn't changed its name in the last 30 days. The new name replaces the old one.</p></details>
 </div>
       </div>
     </section>

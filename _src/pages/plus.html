@@ -3,16 +3,16 @@
         <div class="hero-copy">
           {{breadcrumb}}
           <h1>Iguana+: Minecraft Name Sniper</h1>
-          <p class="lead">The name you want is taken? When its owner changes it, it becomes free again about 37 days later. We try to grab it for you.</p>
+          <p class="lead">Trying to grab a cool name? Add the name you want or pick one from the dropping list and we will grab it for you.</p>
           <p class="btn-row">
             <a class="btn" href="{{plus_invite}}" rel="noopener">Get started on Discord</a>
           </p>
         </div>
-        <div class="plus-drop">
-          <span class="nametag" data-pixel-text="5">YourName</span>
-          <p class="plus-drop-state"><span>Taken...</span> for now.</p>
-          <div class="plus-line" aria-hidden="true"><i></i></div>
-          <div class="plus-line-labels"><span>Owner changes name</span><span>Day 37: free again</span></div>
+        <div class="snipes">
+          <ul class="snipe-stack">
+{{plus_snipes}}
+          </ul>
+          <p class="small muted">Names we've already grabbed</p>
         </div>
       </div>
     </section>
@@ -20,40 +20,28 @@
     <section class="block">
       <div class="container">
         <h2>How it works</h2>
-        <div class="plus-steps">
-          <div><b>1</b><h3>Pick a name</h3><p>Join our Discord and type <code>/panel</code>. You'll see a list of names that are about to become free.</p></div>
-          <div><b>2</b><h3>Pay to go for it</h3><p>Choose slow or fast. Pay with PayPal (+{{plus_paypal}}%), crypto or a gift card.</p></div>
-          <div><b>3</b><h3>We try to grab it</h3><p>You don't have to do anything. The bot messages you when it's done.</p></div>
-        </div>
+        <ol class="plus-steps">
+          <li><b>1</b>Choose a name</li>
+          <li><b>2</b>Queue it</li>
+          <li><b>3</b>Wait for the result</li>
+        </ol>
       </div>
     </section>
 
     <section class="block">
       <div class="container">
-        <h2>Prices</h2>
-        <div class="plus-modes">
-          <div class="plus-mode">
-            <h3>Slow</h3>
-            <p class="plus-price"><small>from</small> {{plus_slow_fee}}</p>
-            <ul class="plus-ticks">
-              <li>The name goes on your own account</li>
-              <li>We grab it once we see it's free</li>
-            </ul>
-          </div>
-          <div class="plus-mode plus-mode-fast">
-            <h3>Fast</h3>
-            <p class="plus-price"><small>from</small> {{plus_fast_fee}}</p>
-            <ul class="plus-ticks">
-              <li>We give you an account with the name on it</li>
-              <li>We start trying before it shows as free</li>
-            </ul>
-          </div>
+        <h2 class="plus-center">Price</h2>
+        <div class="plus-mode">
+          <p class="plus-price">{{plus_fee}} <small>per name</small></p>
+          <ul class="plus-ticks">
+            <li>No downloads required</li>
+            <li>Name goes into your account</li>
+            <li>Better timing than NameMC</li>
+            <li>Higher success rate than regular snipers</li>
+            <li>24/7 active</li>
+          </ul>
         </div>
-        <div class="plus-promise">
-          <p><strong>Didn't get the name? You get the full amount back on your Iguana+ balance.</strong></p>
-          <p class="muted">If someone else wants the same name, the highest bid gets it. Bids start at {{plus_slow_bid}} for slow and {{plus_fast_bid}} for fast.</p>
-          <p class="small muted">Discord shows your balance in coins. One coin is {{plus_coin}}.</p>
-        </div>
+        <p class="plus-promise"><strong>Didn't get the name? You get the full amount back on your Iguana+ balance.</strong></p>
       </div>
     </section>
 

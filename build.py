@@ -130,7 +130,7 @@ PAGES = [
         "invite": CONFIG["plus"]["invite"],  # it has its own Discord server
         "crumb": "Iguana+",
         "title": "Iguana+ | Minecraft Name Sniper Bot on Discord",
-        "desc": f"Want a Minecraft name that's taken? Iguana+ tries to grab it the moment it becomes free. From ${CONFIG['plus']['slow_fee'] * CONFIG['plus']['coin_price_usd']:g}, and you get the full amount back on your balance if we miss it.",
+        "desc": f"Want a Minecraft name that's taken? Iguana+ tries to grab it the moment it becomes free. ${CONFIG['plus']['queue_fee'] * CONFIG['plus']['coin_price_usd']:g} per name, and you get the full amount back on your balance if we miss it.",
     },
     {
         "path": "reviews/",
@@ -362,17 +362,30 @@ def faq_schema(keys):
     return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": entities}
 
 
+def snipe_cards():
+    """Stack of claim cards from snipes.json, front card first. Hovering, tapping or focusing a card pops it up (CSS)."""
+    snipes = json.loads((SRC / "snipes.json").read_text(encoding="utf-8"))
+    cards = [
+        f'''            <li class="snipe-slot" tabindex="0" style="--i:{i};--tint:{esc(s["color"])}">
+              <div class="snipe">
+                <p class="snipe-top"><img src="/assets/images/logo-white.png" alt="" width="22" height="22">Claimed {esc(s["date"])}</p>
+                <img class="snipe-skin" src="/assets/images/mc/steve.png" alt="" width="124" height="137">
+                <p class="snipe-name" data-pixel-text="5" data-pixel-color="{esc(s["color"])}">{esc(s["name"])}</p>
+                <p class="snipe-note">{esc(s["note"])}</p>
+              </div>
+            </li>''' for i, s in enumerate(snipes)
+    ]
+    return "\n".join(cards)
+
+
 def plus_tokens():
     """Iguana+ prices and invite, from config.json "plus". The bot charges in coins; the page shows US dollars."""
     c = CONFIG["plus"]
     usd = lambda coins: f"${coins * c['coin_price_usd']:,.2f}".removesuffix(".00")
     return {
         "{{plus_invite}}": esc(c["invite"]),
-        "{{plus_coin}}": usd(1),
-        "{{plus_slow_fee}}": usd(c["slow_fee"]),
-        "{{plus_fast_fee}}": usd(c["fast_fee"]),
-        "{{plus_slow_bid}}": usd(c["slow_min_bid"]),
-        "{{plus_fast_bid}}": usd(c["fast_min_bid"]),
+        "{{plus_fee}}": usd(c["queue_fee"]),
+        "{{plus_snipes}}": snipe_cards(),
         "{{plus_paypal}}": str(c["paypal_fee_pct"]),
         "{{plus_close}}": str(c["bid_close_min"]),
     }

@@ -149,15 +149,19 @@
       "No. Other people try for the same names, and the fastest one gets it. Names marked ⚠️ in the list are the hardest. If we miss it, you get the full amount back on your Iguana+ balance."
     ],
     [
+      "How do I pay?",
+      "Inside our Discord. Type /panel and add money to your balance with PayPal (+{{plus_paypal}}%), crypto or a gift card."
+    ],
+    [
       "What if someone bids more than me?",
       "The bot messages you and your bid comes straight back. You can bid again, or leave and get the rest back too. Bidding ends {{plus_close}} minutes before the name becomes free."
     ],
     [
       "Do you need my password?",
-      "No. For slow, you sign in on Microsoft's own page, so we never see it. Only enter a code you asked for yourself. For fast, we don't need your account at all."
+      "No. You sign in on Microsoft's own page, so we never see it. Only enter a code you asked for yourself."
     ],
     [
-      "Which account can I use for slow?",
+      "Which account can I use?",
       "Any Minecraft Java account that hasn't changed its name in the last 30 days. The new name replaces the old one."
     ]
   ]
