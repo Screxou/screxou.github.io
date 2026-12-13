@@ -70,7 +70,7 @@ li { margin-bottom: .35em; }
 .hero { padding: 72px 0 48px; background: radial-gradient(900px 400px at 15% -10%, rgba(95, 208, 104, .14), transparent 70%); border-bottom: 1px solid var(--line); }
 .hero-small { padding: 40px 0 32px; }
 .eyebrow { display: inline-block; color: var(--accent); font-weight: 800; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 14px; }
-.stats { display: flex; flex-wrap: wrap; gap: 32px; margin-top: 36px; }
+.stats { display: flex; flex-wrap: wrap; gap: 28px 26px; margin-top: 36px; }
 .stats div { display: flex; flex-direction: column; }
 .stats strong { font-size: 1.8rem; font-weight: 800; }
 .stats span { color: var(--muted); font-size: .9rem; }
@@ -278,8 +278,10 @@ a.card:hover { border-color: var(--accent); }
 .steps li::before { border-radius: 0; box-shadow: inset -3px -3px 0 rgba(0, 0, 0, .3), inset 3px 3px 0 rgba(255, 255, 255, .35); border: 2px solid var(--edge); }
 .tag { border-radius: 0; }
 .stats strong { font-size: 2rem; text-shadow: 3px 3px 0 rgba(0, 0, 0, .55); }
-.stat-score { display: flex; align-items: center; gap: 10px; }
-.stat-score .tp-star { width: 32px; height: 32px; color: #fff; font-size: 23px; text-shadow: none; }
+.stats .tp-badge { display: flex; align-items: center; gap: 8px; height: 52px; font-size: 1.15rem; line-height: 1; text-shadow: none; white-space: nowrap; }
+.tp-badge .tp-stars { gap: 2px; }
+.tp-badge .tp-star { width: 21px; height: 21px; color: #fff; font-size: 15px; background: linear-gradient(90deg, #00b67a var(--fill), #dcdce6 var(--fill)); }
+.tp-badge .tp-num { font-size: 1.1rem; font-weight: 500; }
 .cape .year { text-shadow: 2px 2px 0 rgba(0, 0, 0, .5); }
 
 /* Hero: night sky over a strip of grass blocks */

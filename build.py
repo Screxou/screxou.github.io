@@ -338,6 +338,15 @@ def render_all_reviews():
     return '<div class="reviews reviews-all">' + "".join(review_card(r) for r in TRUSTPILOT + VOUCHES) + "</div>"
 
 
+def tp_badge():
+    """Trustpilot's word for the score, five star tiles filled to match it, then the number, like Trustpilot's own badge."""
+    score = float(CONFIG["trustpilot_score"])
+    word = next(w for least, w in ((4.3, "Excellent"), (3.8, "Great"), (2.8, "Average"), (1.8, "Poor"), (0, "Bad")) if score >= least)
+    tiles = "".join(f'<span class="tp-star" style="--fill:{min(max(score - i, 0), 1):.0%}">&#9733;</span>' for i in range(5))
+    return (f'<strong class="tp-badge" role="img" aria-label="{word}, {score} out of 5 on Trustpilot">{word} '
+            f'<span class="tp-stars">{tiles}</span> <span class="tp-num">{score}</span></strong>')
+
+
 def tp_summary():
     tp = TRUSTPILOT
     if not tp:
@@ -407,7 +416,7 @@ def fill_simple(text):
         "{{review_total}}": f"{len(TRUSTPILOT) + len(VOUCHES):,}",
         "{{vouch_count}}": f"{len(VOUCHES):,}",
         "{{tp_count}}": str(len(TRUSTPILOT)),
-        "{{tp_score}}": esc(CONFIG["trustpilot_score"]),
+        "{{tp_badge}}": tp_badge(),
         **plus_tokens(),
     }
     for token, value in simple.items():
