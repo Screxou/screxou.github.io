@@ -16,7 +16,7 @@
   "vouch_channel_id": "1156216733770715239",
   "vouch_hide": [],
   "plus": {
-    "_note": "Iguana+ page. Coins and prices must match the bot's settings (admin panel > Settings).",
+    "_note": "Iguana+ page. Fees and bids are in coins, as in the bot's settings (admin panel > Settings); the page shows them in US dollars.",
     "invite": "https://discord.gg/C3p2MT7mDN",
     "coin_price_usd": 0.3,
     "slow_fee": 10,

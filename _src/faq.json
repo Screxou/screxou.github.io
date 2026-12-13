@@ -145,28 +145,20 @@
   ],
   "plus": [
     [
-      "Is the name guaranteed?",
-      "No. Other people go for the same names, and the fastest one gets it. Names marked ⚠️ are wanted by lots of people, so they're much harder to get. If we don't get your name, every coin you spent on it goes back to your balance."
+      "Will I definitely get the name?",
+      "No. Other people try for the same names, and the fastest one gets it. Names marked ⚠️ in the list are the hardest. If we miss it, you get the full amount back on your Iguana+ balance."
     ],
     [
-      "Do you need my Microsoft password?",
-      "No. Fast mode doesn't use your account at all. For slow mode you sign in on Microsoft's own page with a code the bot gives you, so we never see your password. Only enter a code you asked for yourself. You can remove your account from the bot at any time."
+      "What if someone bids more than me?",
+      "The bot messages you and your bid comes straight back. You can bid again, or leave and get the rest back too. Bidding ends {{plus_close}} minutes before the name becomes free."
     ],
     [
-      "Which account can I use for slow mode?",
-      "One that owns Minecraft Java Edition and hasn't changed its name in the last 30 days. The new name replaces the one the account has now."
+      "Do you need my password?",
+      "No. For slow, you sign in on Microsoft's own page, so we never see it. Only enter a code you asked for yourself. For fast, we don't need your account at all."
     ],
     [
-      "What happens if I'm outbid?",
-      "The bot messages you, and the coins you bid go straight back to your balance. You can bid again without paying the queue fee twice, or leave the queue and get the fee back too."
-    ],
-    [
-      "Can I try for a name that isn't on the list?",
-      "Yes, if you know when it will be free. Add it under My queue as a custom name with its start and end time. Custom names have no bidding. The fee depends on the mode and how long the time window is."
-    ],
-    [
-      "Is Iguana+ the same as buying a name from Iguana Alts?",
-      "No. The names <a href=\"/products/\">in our shop</a> are already claimed, so you buy the account and have it right away. Iguana+ goes after names that are about to become free. It also has its own Discord server."
+      "Which account can I use for slow?",
+      "Any Minecraft Java account that hasn't changed its name in the last 30 days. The new name replaces the old one."
     ]
   ]
 }

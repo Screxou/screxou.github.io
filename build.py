@@ -130,7 +130,7 @@ PAGES = [
         "invite": CONFIG["plus"]["invite"],  # it has its own Discord server
         "crumb": "Iguana+",
         "title": "Iguana+ | Minecraft Name Sniper Bot on Discord",
-        "desc": "Iguana+ is a Discord bot that goes for Minecraft names the moment they become free. Pick a name about to drop, queue it, and get your coins back if we miss it.",
+        "desc": f"Want a Minecraft name that's taken? Iguana+ tries to grab it the moment it becomes free. From ${CONFIG['plus']['slow_fee'] * CONFIG['plus']['coin_price_usd']:g}, and you get the full amount back on your balance if we miss it.",
     },
     {
         "path": "reviews/",
@@ -363,18 +363,16 @@ def faq_schema(keys):
 
 
 def plus_tokens():
-    """Iguana+ prices and invite, from config.json "plus"."""
+    """Iguana+ prices and invite, from config.json "plus". The bot charges in coins; the page shows US dollars."""
     c = CONFIG["plus"]
-    usd = lambda coins: f"${coins * c['coin_price_usd']:,.2f}"
+    usd = lambda coins: f"${coins * c['coin_price_usd']:,.2f}".removesuffix(".00")
     return {
         "{{plus_invite}}": esc(c["invite"]),
         "{{plus_coin}}": usd(1),
-        "{{plus_slow_fee}}": str(c["slow_fee"]),
-        "{{plus_fast_fee}}": str(c["fast_fee"]),
-        "{{plus_slow_fee_usd}}": usd(c["slow_fee"]),
-        "{{plus_fast_fee_usd}}": usd(c["fast_fee"]),
-        "{{plus_slow_bid}}": str(c["slow_min_bid"]),
-        "{{plus_fast_bid}}": str(c["fast_min_bid"]),
+        "{{plus_slow_fee}}": usd(c["slow_fee"]),
+        "{{plus_fast_fee}}": usd(c["fast_fee"]),
+        "{{plus_slow_bid}}": usd(c["slow_min_bid"]),
+        "{{plus_fast_bid}}": usd(c["fast_min_bid"]),
         "{{plus_paypal}}": str(c["paypal_fee_pct"]),
         "{{plus_close}}": str(c["bid_close_min"]),
     }
