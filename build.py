@@ -407,6 +407,7 @@ def fill_simple(text):
         "{{review_total}}": f"{len(TRUSTPILOT) + len(VOUCHES):,}",
         "{{vouch_count}}": f"{len(VOUCHES):,}",
         "{{tp_count}}": str(len(TRUSTPILOT)),
+        "{{tp_score}}": esc(CONFIG["trustpilot_score"]),
         **plus_tokens(),
     }
     for token, value in simple.items():

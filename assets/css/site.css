@@ -278,6 +278,8 @@ a.card:hover { border-color: var(--accent); }
 .steps li::before { border-radius: 0; box-shadow: inset -3px -3px 0 rgba(0, 0, 0, .3), inset 3px 3px 0 rgba(255, 255, 255, .35); border: 2px solid var(--edge); }
 .tag { border-radius: 0; }
 .stats strong { font-size: 2rem; text-shadow: 3px 3px 0 rgba(0, 0, 0, .55); }
+.stat-score { display: flex; align-items: center; gap: 10px; }
+.stat-score .tp-star { width: 32px; height: 32px; color: #fff; font-size: 23px; text-shadow: none; }
 .cape .year { text-shadow: 2px 2px 0 rgba(0, 0, 0, .5); }
 
 /* Hero: night sky over a strip of grass blocks */

@@ -18,7 +18,7 @@ How the embeds are read:
 - When a name leaves the embed it disappears from the site on the next sync.
 - If Discord can't be reached, or no stock embeds are found, the sync stops and the site keeps the last stock.
 
-Fresh accounts have no stock list: that page sends buyers to the Discord to order. The stats (accounts sold, USD handled) are in `_src/config.json`.
+Fresh accounts have no stock list: that page sends buyers to the Discord to order. The stats (accounts sold, USD handled, Trustpilot score) are in `_src/config.json`. The Trustpilot score and reviews (`_src/reviews.json`) are copied by hand; the Discord vouches update by themselves.
 
 ### One-time setup for the sync
 
