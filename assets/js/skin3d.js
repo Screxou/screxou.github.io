@@ -191,7 +191,8 @@
     c.width = Math.max(1, width) * s;
     c.height = (rows + 1) * s;
     var ctx = c.getContext("2d");
-    [["#3f3f3f", 1], [color || "#ffffff", 0]].forEach(function (pass) {
+    // White nametags get the in-game drop shadow; coloured names (claim cards) are drawn flat.
+    (color ? [[color, 0]] : [["#3f3f3f", 1], ["#ffffff", 0]]).forEach(function (pass) {
       ctx.fillStyle = pass[0];
       var x0 = 0;
       glyphs.forEach(function (g) {
