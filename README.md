@@ -85,6 +85,7 @@ Then open http://localhost:8080.
 
 ## Iguana+ page
 
-The page is `_src/pages/plus.html`; its questions are under `plus` in `_src/faq.json`. The Discord invite, coin
-price, queue fees and minimum bids are in `_src/config.json` under `plus`. They are not read from the bot, so if
-you change them in the bot's admin panel, change them there too and run `python build.py`.
+- Text: `_src/pages/plus.html`. Questions: `_src/faq.json`, key `plus`.
+- Price: `_src/config.json`, key `plus`. `queue_fee` is in coins and `coin_price_usd` turns it into dollars. It isn't synced with the bot, so change it here when you change it there.
+- Claim cards: `_src/snipes.json`, front card first. The layout fits 4 cards. `note` is the line under the name, e.g. "214 searches".
+
