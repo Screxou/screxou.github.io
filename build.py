@@ -363,18 +363,20 @@ def faq_schema(keys):
 
 
 def snipe_cards():
-    """Stack of claim cards from snipes.json, front card first. Hovering, tapping or focusing a card pops it up (CSS)."""
-    snipes = json.loads((SRC / "snipes.json").read_text(encoding="utf-8"))
-    cards = [
-        f'''            <li class="snipe-slot" tabindex="0" style="--i:{i};--tint:{esc(s["color"])}">
+    """Stack of claim cards from snipes.json. Four show at once and skin3d.js moves the front one to the back every few
+    seconds; hovering, tapping or focusing a card pops it up (CSS). Colours follow the Discord cards: red over 500 searches."""
+    cards = []
+    for i, s in enumerate(json.loads((SRC / "snipes.json").read_text(encoding="utf-8"))):
+        color = "#ff5a5a" if s["searches"] > 500 else "#b46eff"
+        far = i >= 4
+        cards.append(f'''            <li class="snipe-slot{' front' if i == 0 else ''}{' far' if far else ''}" tabindex="{-1 if far else 0}" style="--i:{i};--tint:{color}">
               <div class="snipe">
-                <p class="snipe-top"><img src="/assets/images/logo-white.png" alt="" width="22" height="22">Claimed {esc(s["date"])}</p>
-                <img class="snipe-skin" src="/assets/images/mc/steve.png" alt="" width="124" height="137">
-                <p class="snipe-name" data-pixel-text="5" data-pixel-color="{esc(s["color"])}">{esc(s["name"])}</p>
-                <p class="snipe-note">{esc(s["note"])}</p>
+                <p class="snipe-top"><img src="/assets/images/logo-white.png" alt="" width="22" height="22">{esc(s["date"])}</p>
+                <img class="snipe-skin" src="/assets/images/mc/snipes/{esc(s["skin"])}" alt="" width="124" height="145">
+                <p class="snipe-name" data-pixel-text="{5 if len(s["name"]) < 8 else 4}" data-pixel-color="{color}">{esc(s["name"])}</p>
+                <p class="snipe-note"><b>{s["searches"]}</b> searches<br>Claimed by <b>screxou</b></p>
               </div>
-            </li>''' for i, s in enumerate(snipes)
-    ]
+            </li>''')
     return "\n".join(cards)
 
 

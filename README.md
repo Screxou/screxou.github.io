@@ -87,5 +87,5 @@ Then open http://localhost:8080.
 
 - Text: `_src/pages/plus.html`. Questions: `_src/faq.json`, key `plus`.
 - Price: `_src/config.json`, key `plus`. `queue_fee` is in coins and `coin_price_usd` turns it into dollars. It isn't synced with the bot, so change it here when you change it there.
-- Claim cards: `_src/snipes.json`, front card first. The layout fits 4 cards. `note` is the line under the name, e.g. "214 searches".
+- Claim cards: `_src/snipes.json`, front card first. Four show at a time and the deck cycles through the rest. The skins are in `assets/images/mc/snipes/`.
 

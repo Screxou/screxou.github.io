@@ -375,7 +375,25 @@
     dialog.querySelector(".mc-scene").setAttribute("aria-label", label);
   }
 
+  /* Claim cards: every few seconds the front card goes to the back of the deck. Stops while one is hovered or focused. */
+  function cycleSnipes(stack) {
+    var slots = [].slice.call(stack.children), first = 0;
+    if (slots.length < 5) return;
+    setInterval(function () {
+      if (document.hidden || stack.matches(":hover") || stack.contains(document.activeElement)) return;
+      first = (first + 1) % slots.length;
+      slots.forEach(function (slot, k) {
+        var i = (k - first + slots.length) % slots.length;
+        slot.style.setProperty("--i", i);
+        slot.classList.toggle("front", i === 0);
+        slot.classList.toggle("far", i > 3);
+        slot.tabIndex = i > 3 ? -1 : 0;
+      });
+    }, 2800);
+  }
+
   function init() {
+    document.querySelectorAll(".snipe-stack").forEach(cycleSnipes);
     // Static nametags (homepage cards): redraw the text in the nametag pixel font.
     document.querySelectorAll("[data-pixel-text]").forEach(function (node) {
       var text = node.textContent.trim();

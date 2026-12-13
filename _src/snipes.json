@@ -1,6 +1,16 @@
 [
-  {"name": "Skay", "note": "214 searches", "date": "7 Nov 2026", "color": "#b46eff"},
-  {"name": "Ruffle", "note": "A real word", "date": "21 Jun 2026", "color": "#ffaa40"},
-  {"name": "7711", "note": "4 digits", "date": "14 Jun 2026", "color": "#58ffa0"},
-  {"name": "reve", "note": "4 letters", "date": "1 Nov 2026", "color": "#ff6b6b"}
+  {"name": "reve", "searches": 797, "date": "2 Nov 2026", "skin": "skin-2.png"},
+  {"name": "Ruffle", "searches": 771, "date": "21 Jun 2026", "skin": "skin-5.png"},
+  {"name": "Nobs", "searches": 744, "date": "6 Nov 2026", "skin": "skin-4.png"},
+  {"name": "Reak", "searches": 736, "date": "9 Nov 2026", "skin": "skin-2.png"},
+  {"name": "juki", "searches": 549, "date": "27 Oct 2026", "skin": "skin-1.png"},
+  {"name": "Gruz", "searches": 509, "date": "5 Oct 2026", "skin": "skin-2.png"},
+  {"name": "Wato", "searches": 401, "date": "7 Nov 2026", "skin": "skin-3.png"},
+  {"name": "plof", "searches": 296, "date": "16 Nov 2026", "skin": "skin-1.png"},
+  {"name": "Sneakiest", "searches": 280, "date": "15 Sep 2026", "skin": "skin-2.png"},
+  {"name": "kuty", "searches": 244, "date": "3 Oct 2026", "skin": "skin-2.png"},
+  {"name": "7711", "searches": 240, "date": "14 Jun 2026", "skin": "skin-2.png"},
+  {"name": "Skay", "searches": 214, "date": "7 Nov 2026", "skin": "skin-1.png"},
+  {"name": "wube", "searches": 210, "date": "11 May 2026", "skin": "skin-2.png"},
+  {"name": "tosk", "searches": 207, "date": "14 Aug 2026", "skin": "skin-2.png"}
 ]
