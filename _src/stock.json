@@ -20,11 +20,6 @@
       "status": "available"
     },
     {
-      "name": "6jc",
-      "price": "$250",
-      "status": "available"
-    },
-    {
       "name": "9jv",
       "price": "$250",
       "status": "available"
@@ -36,11 +31,6 @@
     },
     {
       "name": "g5k",
-      "price": "$250",
-      "status": "available"
-    },
-    {
-      "name": "ik5",
       "price": "$250",
       "status": "available"
     }
