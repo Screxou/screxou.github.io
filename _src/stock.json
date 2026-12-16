@@ -137,11 +137,6 @@
       "status": "available"
     },
     {
-      "name": "Elax",
-      "price": "$30",
-      "status": "available"
-    },
-    {
       "name": "euby",
       "price": "$30",
       "status": "available"
@@ -359,11 +354,6 @@
     {
       "name": "Rikt",
       "price": "$60",
-      "status": "available"
-    },
-    {
-      "name": "Gruz",
-      "price": "$70",
       "status": "available"
     },
     {
