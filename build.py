@@ -389,6 +389,13 @@ def snipe_cards():
     return "\n".join(cards)
 
 
+def fresh_price():
+    """Fresh account price from config.json "fresh", with the old price crossed out when there is one."""
+    c = CONFIG["fresh"]
+    old = f'<s><span class="sr-only">Was </span>{esc(c["old_price"])}</s> <span class="sr-only">now </span>' if c.get("old_price") else ""
+    return f'<span class="deal">{old}<strong>{esc(c["price"])}</strong></span>'
+
+
 def plus_tokens():
     """Iguana+ prices and invite, from config.json "plus". The bot charges in coins; the page shows US dollars."""
     c = CONFIG["plus"]
@@ -417,6 +424,7 @@ def fill_simple(text):
         "{{vouch_count}}": f"{len(VOUCHES):,}",
         "{{tp_count}}": str(len(TRUSTPILOT)),
         "{{tp_badge}}": tp_badge(),
+        "{{fresh_price}}": fresh_price(),
         **plus_tokens(),
     }
     for token, value in simple.items():

@@ -36,6 +36,7 @@ li { margin-bottom: .35em; }
 .container { width: min(100% - 40px, var(--max)); margin-inline: auto; }
 .narrow { max-width: 780px; }
 .muted { color: var(--muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .small { font-size: .875rem; }
 .lead { font-size: 1.15rem; color: var(--muted); max-width: 680px; }
 
@@ -124,6 +125,14 @@ a.card:hover { border-color: var(--accent); color: var(--text); }
   color: rgb(var(--tint)); background: rgba(var(--tint), .12); border: 1px solid rgba(var(--tint), .3);
 }
 .pcard .more { color: var(--accent); font-weight: 700; font-size: .92rem; }
+/* Fresh account price: the old price crossed out, then the price now */
+.deal { display: inline-flex; align-items: baseline; gap: 10px; line-height: 1; }
+.deal s { color: var(--muted); font-size: 1.05rem; font-weight: 700; text-decoration-color: #ff6b6b; text-decoration-thickness: 2px; }
+.deal strong { color: var(--accent); font-size: 1.6rem; font-weight: 800; }
+.fresh-price { margin: 0 0 22px; }
+.fresh-price .deal { gap: 14px; }
+.fresh-price .deal s { font-size: 1.6rem; text-decoration-thickness: 3px; }
+.fresh-price .deal strong { font-size: 2.8rem; }
 .nametag {
   font-family: var(--pixel); font-weight: 600; font-size: 1.7rem; line-height: 1; color: #fff;
   padding: 8px 16px 10px; border-radius: 10px; background: rgba(0, 0, 0, .45);

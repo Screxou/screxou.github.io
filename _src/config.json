@@ -16,6 +16,11 @@
   "trustpilot_score": "4.2",
   "vouch_channel_id": "1156216733770715239",
   "vouch_hide": [],
+  "fresh": {
+    "_note": "Fresh account price. old_price is shown crossed out next to it; leave it empty to show no discount.",
+    "price": "$18",
+    "old_price": "$25"
+  },
   "plus": {
     "_note": "Iguana+ page. queue_fee is in coins, as in the bot's settings (admin panel > Settings); the page shows it in US dollars.",
     "invite": "https://discord.gg/C3p2MT7mDN",
