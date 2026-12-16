@@ -13,19 +13,14 @@
       "price": "$350",
       "status": "available",
       "note": "Letters only"
-    },
-    {
-      "name": "3Vd",
-      "price": "$250",
-      "status": "available"
-    },
-    {
-      "name": "g5k",
-      "price": "$250",
-      "status": "available"
     }
   ],
   "four_letter": [
+    {
+      "name": "awgo",
+      "price": "$20",
+      "status": "available"
+    },
     {
       "name": "Coeo",
       "price": "$25",
@@ -38,6 +33,11 @@
     },
     {
       "name": "Fyom",
+      "price": "$25",
+      "status": "available"
+    },
+    {
+      "name": "ieha",
       "price": "$25",
       "status": "available"
     },
@@ -117,7 +117,17 @@
       "status": "available"
     },
     {
+      "name": "miak",
+      "price": "$35",
+      "status": "available"
+    },
+    {
       "name": "4950",
+      "price": "$40",
+      "status": "available"
+    },
+    {
+      "name": "6737",
       "price": "$40",
       "status": "available"
     },
