@@ -317,11 +317,6 @@
       "status": "available"
     },
     {
-      "name": "Lilb",
-      "price": "$40",
-      "status": "available"
-    },
-    {
       "name": "vlow",
       "price": "$40",
       "status": "available"
@@ -476,11 +471,6 @@
     {
       "name": "trods",
       "price": "$20",
-      "status": "available"
-    },
-    {
-      "name": "Clumsier",
-      "price": "$40",
       "status": "available"
     }
   ],
