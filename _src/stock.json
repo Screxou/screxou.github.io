@@ -392,13 +392,23 @@
       "status": "available"
     },
     {
+      "name": "plof",
+      "price": "$120",
+      "status": "available"
+    },
+    {
       "name": "ciki",
-      "price": "$200",
+      "price": "$150",
       "status": "available"
     },
     {
       "name": "Cisi",
-      "price": "$200",
+      "price": "$150",
+      "status": "available"
+    },
+    {
+      "name": "wube",
+      "price": "$150",
       "status": "available"
     },
     {
@@ -417,12 +427,12 @@
       "status": "available"
     },
     {
-      "name": "plof",
+      "name": "Pric",
       "price": "$200",
       "status": "available"
     },
     {
-      "name": "Pric",
+      "name": "rowu",
       "price": "$200",
       "status": "available"
     },
@@ -434,16 +444,6 @@
     {
       "name": "tosk",
       "price": "$200",
-      "status": "available"
-    },
-    {
-      "name": "wube",
-      "price": "$200",
-      "status": "available"
-    },
-    {
-      "name": "Reak",
-      "price": "$250",
       "status": "available"
     },
     {
