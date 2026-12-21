@@ -97,11 +97,6 @@
       "status": "available"
     },
     {
-      "name": "Lrai",
-      "price": "$25",
-      "status": "available"
-    },
-    {
       "name": "ubim",
       "price": "$25",
       "status": "available"
@@ -303,11 +298,6 @@
     },
     {
       "name": "Aswa",
-      "price": "$40",
-      "status": "available"
-    },
-    {
-      "name": "vlow",
       "price": "$40",
       "status": "available"
     },
