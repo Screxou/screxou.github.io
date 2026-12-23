@@ -17,11 +17,6 @@
   ],
   "four_letter": [
     {
-      "name": "awgo",
-      "price": "$20",
-      "status": "available"
-    },
-    {
       "name": "Coeo",
       "price": "$20",
       "status": "available"
@@ -53,11 +48,6 @@
     },
     {
       "name": "sfiu",
-      "price": "$20",
-      "status": "available"
-    },
-    {
-      "name": "ujoo",
       "price": "$20",
       "status": "available"
     },
@@ -208,11 +198,6 @@
     },
     {
       "name": "Vofe",
-      "price": "$30",
-      "status": "available"
-    },
-    {
-      "name": "Whik",
       "price": "$30",
       "status": "available"
     },
