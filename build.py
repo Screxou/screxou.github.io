@@ -81,7 +81,7 @@ PAGES = [
         "parent": ("Products", "products/"),
         "crumb": "Minecon Capes for Sale",
         "title": "Minecon Capes for Sale | Minecon 2011 to 2016 Cape Accounts | Iguana Alts",
-        "desc": "Minecraft accounts with Minecon capes for sale: 2011, 2012, 2013, 2015 and 2016. Which capes exist, how rare they are, and the cape accounts we have in stock.",
+        "desc": "Minecraft accounts with Minecon capes for sale: 2011, 2012, 2013, 2015 and 2016. See every cape and the cape accounts we have in stock.",
     },
     {
         "path": "minecraft-capes/",
@@ -105,15 +105,15 @@ PAGES = [
         "crumb": "What Is an OG Minecraft Username?",
         "parent": ("Guides", "guides/"),
         "title": "What Is an OG Minecraft Username? OG vs Semi-OG Explained",
-        "desc": "What counts as an OG Minecraft username, how OG and semi-OG names differ, why 3 letter names are rare, and what makes one name worth more than another.",
+        "desc": "What counts as an OG Minecraft username, how OG and semi-OG names differ, why they are rare and what makes one worth more.",
     },
     {
         "path": "guides/minecon-capes-list/",
         "src": "guide-capes.html",
         "crumb": "Every Minecon Cape",
         "parent": ("Guides", "guides/"),
-        "title": "Minecon Capes List: Every MINECON Cape (2011 to 2016) and How Rare Each One Is",
-        "desc": "A list of every Minecon cape from 2011 to 2016: where each event was held, what the cape shows, how it was given out and why none can be earned today.",
+        "title": "Minecon Capes List: Every MINECON Cape (2011 to 2016)",
+        "desc": "A short list of every Minecon cape from 2011 to 2016: where each event was held, what the cape shows and which are the rarest.",
     },
     {
         "path": "products/",
@@ -516,8 +516,7 @@ def footer_html():
     <div class="container footer-grid">
       <div>
         <a class="brand" href="/"><img src="{esc(CONFIG['logo_header'])}" alt="" width="28" height="28"> {esc(CONFIG['site_name'])}</a>
-        <p class="muted">Minecraft usernames, Minecon cape accounts, cape codes and fresh Minecraft accounts. Selling since {esc(CONFIG['selling_since'])}, with {esc(CONFIG['accounts_sold'])} accounts sold and {esc(CONFIG['usd_handled'])} USD handled.</p>
-        <p class="muted">Every order goes through our Discord server. <a href="{esc(CONFIG['discord_invite'])}" rel="noopener">Join here</a>.</p>
+        <p class="muted">Minecraft names, capes and accounts since {esc(CONFIG['selling_since'])}.</p>
         <p class="muted small">Iguana Alts is not affiliated with, endorsed by or connected to Mojang Studios or Microsoft. Minecraft is a trademark of Mojang Studios.</p>
       </div>
       <div class="footer-links">
