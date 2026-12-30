@@ -272,11 +272,6 @@
       "status": "available"
     },
     {
-      "name": "cead",
-      "price": "$50",
-      "status": "available"
-    },
-    {
       "name": "jlia",
       "price": "$50",
       "status": "available"
@@ -304,6 +299,11 @@
     {
       "name": "Rikt",
       "price": "$60",
+      "status": "available"
+    },
+    {
+      "name": "cead",
+      "price": "$70",
       "status": "available"
     },
     {
